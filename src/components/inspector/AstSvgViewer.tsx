@@ -225,10 +225,9 @@ export const AstSvgViewer: React.FC<Props> = ({ result }) => {
               viewBox={`0 0 ${layout.width} ${layout.height}`}
             >
               <defs>
-                <linearGradient id="astNodeGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#16223d" />
-                  <stop offset="100%" stopColor="#0f172a" />
-                </linearGradient>
+                <filter id="astGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#0284c7" floodOpacity="0.18" />
+                </filter>
               </defs>
               {/* Edges */}
               {layout.nodes.map(
@@ -239,7 +238,8 @@ export const AstSvgViewer: React.FC<Props> = ({ result }) => {
                       key={`edge_${n.data.id}`}
                       d={`M ${n.parentX} ${n.parentY + 20} C ${n.parentX} ${(n.parentY + n.y) / 2}, ${n.x} ${(n.parentY + n.y) / 2}, ${n.x} ${n.y - 20}`}
                       fill="none"
-                      stroke="rgba(56, 189, 248, 0.35)"
+                      stroke="var(--accent-cyan)"
+                      strokeOpacity={0.45}
                       strokeWidth={1.6}
                     />
                   )
@@ -261,15 +261,17 @@ export const AstSvgViewer: React.FC<Props> = ({ result }) => {
                       y={-20}
                       width={w}
                       height={40}
-                      rx={8}
-                      fill="url(#astNodeGrad)"
-                      stroke={isSel ? '#38bdf8' : n.data.typeBadge === 'error' ? '#fb7185' : 'rgba(129, 140, 248, 0.5)'}
+                      rx={9}
+                      fill="var(--bg-elevated)"
+                      filter={isSel ? 'url(#astGlow)' : undefined}
+                      stroke={isSel ? 'var(--accent-cyan)' : n.data.typeBadge === 'error' ? 'var(--accent-rose)' : 'var(--accent-indigo)'}
+                      strokeOpacity={isSel ? 1 : 0.65}
                       strokeWidth={isSel ? 2.2 : 1.3}
                     />
                     <text
                       textAnchor="middle"
                       y={n.data.sublabel || n.data.typeBadge ? -2 : 4}
-                      fill="#f1f5f9"
+                      fill="var(--text-primary)"
                       fontSize={11.5}
                       fontWeight={600}
                       fontFamily="JetBrains Mono, monospace"
@@ -280,7 +282,7 @@ export const AstSvgViewer: React.FC<Props> = ({ result }) => {
                       <text
                         textAnchor="middle"
                         y={12}
-                        fill="#38bdf8"
+                        fill="var(--accent-cyan)"
                         fontSize={9.5}
                         fontFamily="JetBrains Mono, monospace"
                       >

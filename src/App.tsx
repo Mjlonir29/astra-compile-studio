@@ -2,14 +2,16 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity,
   Binary,
-  BookOpen,
   ChevronRight,
   Cpu,
   GitBranch,
+  GraduationCap,
   Layers,
+  Moon,
   PanelLeft,
   Play,
   Sparkles,
+  Sun,
   Table2,
   TerminalSquare,
   Workflow,
@@ -33,9 +35,11 @@ import { ParsingLabView } from './components/labs/ParsingLabView';
 import { SyllabusMapModal } from './components/SyllabusMapModal';
 
 const STORAGE_KEY = 'astra_compile_ide_files_v1';
+const THEME_KEY = 'astra_compile_theme_v1';
 
 type StudioMode = 'ide' | 'automata' | 'parsing' | 'cousins';
 type InspectorTab = 'lexer' | 'ast' | 'symbols' | 'ir' | 'codegen' | 'vm';
+type ThemeMode = 'aurora' | 'daylight';
 
 const PHASE_TO_TAB: Record<CompilerPhaseId, InspectorTab> = {
   preprocessor: 'lexer',
@@ -73,6 +77,16 @@ export function App() {
     return DEFAULT_EXAMPLES;
   });
 
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'daylight' || saved === 'aurora') return saved;
+    } catch {
+      // ignore
+    }
+    return 'aurora';
+  });
+
   const [activeFileId, setActiveFileId] = useState<string>(() => files[0]?.id ?? DEFAULT_EXAMPLES[0].id);
   const [mode, setMode] = useState<StudioMode>('ide');
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('ast');
@@ -80,6 +94,7 @@ export function App() {
   const [inputQueue, setInputQueue] = useState<string[]>([]);
   const [showSyllabus, setShowSyllabus] = useState(false);
   const [showSidebar, setShowSidebar] = useState(true);
+  const [sweepKey, setSweepKey] = useState(1);
 
   const editorRef = useRef<CodeEditorHandle>(null);
 
@@ -87,6 +102,15 @@ export function App() {
     () => files.find((f) => f.id === activeFileId) ?? files[0],
     [files, activeFileId]
   );
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -111,8 +135,10 @@ export function App() {
   );
 
   const handleRun = useCallback(
-    (overrideInputs?: string[]) => {
-      const fresh = compileProgram(activeFile.code);
+    (overrideInputs?: string[], overrideCode?: string) => {
+      setSweepKey((k) => k + 1);
+      const sourceToRun = overrideCode ?? activeFile.code;
+      const fresh = compileProgram(sourceToRun);
       if (!fresh.success) {
         setVmResult(null);
         return;
@@ -162,6 +188,7 @@ export function App() {
   const handleSelectExample = (id: string) => {
     setActiveFileId(id);
     setInputQueue([]);
+    setSweepKey((k) => k + 1);
     const target = files.find((f) => f.id === id);
     if (target) {
       const fresh = compileProgram(target.code);
@@ -175,7 +202,7 @@ export function App() {
 
   return (
     <div className="studio-shell">
-      {/* Clean Minimal Topbar */}
+      {/* Topbar */}
       <header className="topbar">
         <div className="brand">
           {mode === 'ide' && (
@@ -183,17 +210,17 @@ export function App() {
               className="btn btn-ghost btn-sm"
               onClick={() => setShowSidebar((v) => !v)}
               title="Toggle File Explorer"
-              style={{ padding: '4px 6px' }}
+              style={{ padding: '5px 6px' }}
             >
               <PanelLeft size={15} />
             </button>
           )}
           <div className="brand-logo">
-            <Cpu size={15} strokeWidth={2.4} />
+            <Cpu size={16} strokeWidth={2.3} />
           </div>
           <div className="brand-title">
-            AstraCompile
-            <span className="brand-badge">Studio</span>
+            <span className="brand-gradient">AstraCompile</span>
+            <span className="brand-badge">Mini IDE</span>
           </div>
         </div>
 
@@ -224,15 +251,25 @@ export function App() {
             onClick={() => setMode('cousins')}
           >
             <Binary size={13} />
-            Assembler & Loaders
+            Assembler &amp; Loaders
           </button>
         </nav>
 
         <div className="topbar-actions">
-          <button className="btn btn-ghost" onClick={() => setShowSyllabus(true)}>
-            <BookOpen size={13} color="var(--accent-amber)" />
-            Syllabus
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={() => setTheme((t) => (t === 'aurora' ? 'daylight' : 'aurora'))}
+            title={theme === 'aurora' ? 'Switch to Daylight Projector Theme' : 'Switch to Aurora Dark Theme'}
+            style={{ padding: '6px 8px' }}
+          >
+            {theme === 'aurora' ? <Sun size={14} color="var(--accent-amber)" /> : <Moon size={14} color="var(--accent-indigo)" />}
           </button>
+
+          <button className="btn" onClick={() => setShowSyllabus(true)}>
+            <GraduationCap size={14} color="var(--accent-cyan)" />
+            Project &amp; Syllabus
+          </button>
+
           {mode === 'ide' && (
             <>
               <select
@@ -240,7 +277,7 @@ export function App() {
                 value={activeFile.id}
                 onChange={(e) => handleSelectExample(e.target.value)}
                 title="Switch Example / File"
-                style={{ maxWidth: 190 }}
+                style={{ maxWidth: 195 }}
               >
                 {files.map((f) => (
                   <option key={f.id} value={f.id}>
@@ -257,15 +294,16 @@ export function App() {
         </div>
       </header>
 
-      {/* Whisper-quiet Pipeline Breadcrumb Strip */}
+      {/* Animated Compilation Pipeline Strip */}
       {mode === 'ide' && (
-        <div className="pipeline-bar">
+        <div className="pipeline-bar" key={sweepKey}>
           {compilation.timings.map((t, idx) => {
             const targetTab = PHASE_TO_TAB[t.phase];
             return (
               <React.Fragment key={t.phase}>
                 <button
-                  className={`pipeline-step ${inspectorTab === targetTab ? 'active' : ''}`}
+                  className={`pipeline-step sweep ${inspectorTab === targetTab ? 'active' : ''}`}
+                  style={{ '--step-i': idx } as React.CSSProperties}
                   onClick={() => setInspectorTab(targetTab)}
                   title={`${t.label} (${t.durationMs.toFixed(1)} ms)`}
                 >
@@ -284,7 +322,8 @@ export function App() {
           })}
           <ChevronRight size={11} className="pipeline-arrow" />
           <button
-            className={`pipeline-step ${inspectorTab === 'vm' ? 'active' : ''}`}
+            className={`pipeline-step sweep ${inspectorTab === 'vm' ? 'active' : ''}`}
+            style={{ '--step-i': compilation.timings.length } as React.CSSProperties}
             onClick={() => setInspectorTab('vm')}
           >
             <span
@@ -298,7 +337,7 @@ export function App() {
         </div>
       )}
 
-      {/* Main Content */}
+      {/* Main Workspace */}
       {mode === 'ide' && (
         <main className={`ide-workspace ${showSidebar ? '' : 'no-sidebar'}`}>
           {showSidebar && (
@@ -317,8 +356,8 @@ export function App() {
             <div className="editor-container">
               <div className="panel-header">
                 <span>{activeFile.name}</span>
-                <span style={{ fontSize: 10.5, color: 'var(--text-muted)', textTransform: 'none' }}>
-                  Ctrl+Enter to run
+                <span style={{ fontSize: 10.5, color: 'var(--text-muted)', textTransform: 'none', fontFamily: 'var(--font-mono)' }}>
+                  Ctrl+Enter • {activeFile.subtitle}
                 </span>
               </div>
               <CodeEditor
@@ -326,6 +365,7 @@ export function App() {
                 value={activeFile.code}
                 onChange={handleCodeChange}
                 diagnostics={compilation.diagnostics}
+                theme={theme}
                 onRun={() => handleRun()}
               />
             </div>
@@ -368,7 +408,7 @@ export function App() {
                 onClick={() => setInspectorTab('ir')}
               >
                 <Layers size={12} />
-                IR & CFG
+                IR &amp; CFG
               </button>
               <button
                 className={`tab-btn ${inspectorTab === 'codegen' ? 'active' : ''}`}
@@ -386,7 +426,7 @@ export function App() {
               </button>
             </div>
 
-            <div className="inspector-body">
+            <div className="inspector-body" key={inspectorTab}>
               {inspectorTab === 'lexer' && <PreprocessorLexerView result={compilation} />}
               {inspectorTab === 'ast' && <AstSvgViewer result={compilation} />}
               {inspectorTab === 'symbols' && <SymbolTableView result={compilation} />}
@@ -402,11 +442,24 @@ export function App() {
       {mode === 'parsing' && <ParsingLabView />}
       {mode === 'cousins' && <CousinsWorkbenchView />}
 
+      {/* Subtle Academic Status Footer */}
+      <footer className="status-footer">
+        <span>Mini IDE with Compiler Integration • B.Tech CSE Sem V (BTS50114 / BTS59118)</span>
+        <span>
+          {compilation.success
+            ? `Ready • ${compilation.lexer.tokens.length} tokens • ${compilation.optimizer.optimizedInstructions.length} TAC`
+            : `${compilation.diagnostics.length} diagnostic(s)`}
+        </span>
+      </footer>
+
       {showSyllabus && (
         <SyllabusMapModal
           onClose={() => setShowSyllabus(false)}
-          onNavigate={(nextMode, nextTab) => {
+          onNavigate={(nextMode, nextTab, exampleId) => {
             setMode(nextMode);
+            if (exampleId) {
+              handleSelectExample(exampleId);
+            }
             if (nextTab) setInspectorTab(nextTab as InspectorTab);
           }}
         />

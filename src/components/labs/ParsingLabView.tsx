@@ -288,7 +288,7 @@ export const ParsingLabView: React.FC = () => {
                 <div
                   key={st.id}
                   style={{
-                    background: '#070b14',
+                    background: 'var(--bg-code)',
                     border: '1px solid var(--border-subtle)',
                     borderRadius: 8,
                     padding: 10,

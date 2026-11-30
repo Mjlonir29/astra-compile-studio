@@ -83,7 +83,7 @@ export const ConsolePanel: React.FC<ConsolePanelProps> = ({
               ── VM Stdout ({vmResult.cycles} cycles) ──
             </div>
             {vmResult.output.map((line, i) => (
-              <div key={i} className="console-line" style={{ color: '#e2e8f0' }}>
+              <div key={i} className="console-line" style={{ color: 'var(--text-primary)' }}>
                 <span style={{ color: 'var(--accent-cyan)' }}>&gt;</span>
                 <span>{line}</span>
               </div>

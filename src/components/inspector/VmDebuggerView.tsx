@@ -80,8 +80,8 @@ export const VmDebuggerView: React.FC<Props> = ({ vmResult }) => {
           style={{
             padding: '8px 12px',
             borderRadius: 8,
-            background: '#070b14',
-            border: '1px solid rgba(56, 189, 248, 0.35)',
+            background: 'var(--bg-code)',
+            border: '1px solid var(--border-bright)',
             fontFamily: 'var(--font-mono)',
             fontSize: 12,
             marginBottom: 12,
@@ -104,7 +104,7 @@ export const VmDebuggerView: React.FC<Props> = ({ vmResult }) => {
                 key={i}
                 style={{
                   border: `1px solid ${i === snap.callStack.length - 1 ? 'var(--accent-cyan)' : 'var(--border-subtle)'}`,
-                  background: i === snap.callStack.length - 1 ? 'rgba(56, 189, 248, 0.08)' : '#090e1a',
+                  background: i === snap.callStack.length - 1 ? 'rgba(34, 211, 238, 0.08)' : 'var(--bg-code)',
                   borderRadius: 8,
                   padding: '8px 10px',
                 }}

@@ -16,6 +16,7 @@ interface CodeEditorProps {
   value: string;
   onChange: (val: string) => void;
   diagnostics: CompilerDiagnostic[];
+  theme?: 'aurora' | 'daylight';
   onRun?: () => void;
 }
 
@@ -44,51 +45,56 @@ const miniCLanguage = StreamLanguage.define({
   },
 });
 
-const astraHighlight = HighlightStyle.define([
+const darkHighlight = HighlightStyle.define([
   { tag: t.keyword, color: '#c084fc', fontWeight: '600' },
-  { tag: t.typeName, color: '#38bdf8', fontWeight: '600' },
+  { tag: t.typeName, color: '#22d3ee', fontWeight: '600' },
   { tag: t.variableName, color: '#e2e8f0' },
-  { tag: t.number, color: '#fbbf24' },
+  { tag: t.number, color: '#f59e0b' },
   { tag: t.bool, color: '#fb7185', fontWeight: '600' },
-  { tag: t.string, color: '#34d399' },
+  { tag: t.string, color: '#10b981' },
   { tag: t.comment, color: '#64748b', fontStyle: 'italic' },
   { tag: t.meta, color: '#f472b6', fontWeight: '600' },
   { tag: t.operator, color: '#7dd3fc' },
 ]);
 
-const astraTheme = EditorView.theme(
+const lightHighlight = HighlightStyle.define([
+  { tag: t.keyword, color: '#7c3aed', fontWeight: '600' },
+  { tag: t.typeName, color: '#0284c7', fontWeight: '600' },
+  { tag: t.variableName, color: '#0f172a' },
+  { tag: t.number, color: '#d97706', fontWeight: '500' },
+  { tag: t.bool, color: '#e11d48', fontWeight: '600' },
+  { tag: t.string, color: '#059669' },
+  { tag: t.comment, color: '#64748b', fontStyle: 'italic' },
+  { tag: t.meta, color: '#db2777', fontWeight: '600' },
+  { tag: t.operator, color: '#2563eb' },
+]);
+
+const darkTheme = EditorView.theme(
   {
-    '&': {
-      backgroundColor: '#0a0f1c',
-      color: '#e2e8f0',
-      height: '100%',
-    },
-    '.cm-content': {
-      caretColor: '#38bdf8',
-      padding: '10px 0',
-      fontFamily: "'JetBrains Mono', ui-monospace, monospace",
-    },
-    '.cm-gutters': {
-      backgroundColor: '#080c17',
-      color: '#475569',
-      borderRight: '1px solid rgba(148, 163, 184, 0.12)',
-    },
-    '.cm-activeLineGutter': {
-      backgroundColor: 'rgba(56, 189, 248, 0.08)',
-      color: '#38bdf8',
-    },
-    '.cm-activeLine': {
-      backgroundColor: 'rgba(56, 189, 248, 0.04)',
-    },
-    '&.cm-focused .cm-selectionBackground, ::selection': {
-      backgroundColor: 'rgba(56, 189, 248, 0.22)',
-    },
+    '&': { backgroundColor: '#060a14', color: '#e2e8f0', height: '100%' },
+    '.cm-content': { caretColor: '#22d3ee', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
+    '.cm-gutters': { backgroundColor: '#060a14', color: '#475569', borderRight: '1px solid rgba(148, 163, 184, 0.1)' },
+    '.cm-activeLineGutter': { backgroundColor: 'rgba(34, 211, 238, 0.08)', color: '#22d3ee' },
+    '.cm-activeLine': { backgroundColor: 'rgba(34, 211, 238, 0.04)' },
+    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(34, 211, 238, 0.22)' },
   },
   { dark: true }
 );
 
+const lightTheme = EditorView.theme(
+  {
+    '&': { backgroundColor: '#f8fafc', color: '#0f172a', height: '100%' },
+    '.cm-content': { caretColor: '#0284c7', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
+    '.cm-gutters': { backgroundColor: '#f1f5f9', color: '#94a3b8', borderRight: '1px solid rgba(15, 23, 42, 0.08)' },
+    '.cm-activeLineGutter': { backgroundColor: 'rgba(2, 132, 199, 0.08)', color: '#0284c7' },
+    '.cm-activeLine': { backgroundColor: 'rgba(2, 132, 199, 0.04)' },
+    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(2, 132, 199, 0.18)' },
+  },
+  { dark: false }
+);
+
 export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
-  ({ value, onChange, diagnostics, onRun }, ref) => {
+  ({ value, onChange, diagnostics, theme = 'aurora', onRun }, ref) => {
     const hostRef = useRef<HTMLDivElement>(null);
     const viewRef = useRef<EditorView | null>(null);
     const onChangeRef = useRef(onChange);
@@ -97,6 +103,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
     onRunRef.current = onRun;
 
     const runCompartment = useRef(new Compartment()).current;
+    const themeCompartment = useRef(new Compartment()).current;
 
     useEffect(() => {
       if (!hostRef.current) return;
@@ -111,8 +118,11 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
           highlightSelectionMatches(),
           lintGutter(),
           miniCLanguage,
-          syntaxHighlighting(astraHighlight),
-          astraTheme,
+          themeCompartment.of(
+            theme === 'daylight'
+              ? [lightTheme, syntaxHighlighting(lightHighlight)]
+              : [darkTheme, syntaxHighlighting(darkHighlight)]
+          ),
           runCompartment.of(
             keymap.of([
               {
@@ -144,7 +154,18 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // Sync external value changes (e.g., switching files)
+    useEffect(() => {
+      const view = viewRef.current;
+      if (!view) return;
+      view.dispatch({
+        effects: themeCompartment.reconfigure(
+          theme === 'daylight'
+            ? [lightTheme, syntaxHighlighting(lightHighlight)]
+            : [darkTheme, syntaxHighlighting(darkHighlight)]
+        ),
+      });
+    }, [theme, themeCompartment]);
+
     useEffect(() => {
       const view = viewRef.current;
       if (!view) return;
@@ -156,7 +177,6 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
       }
     }, [value]);
 
-    // Sync diagnostics into CodeMirror lint layer
     useEffect(() => {
       const view = viewRef.current;
       if (!view) return;

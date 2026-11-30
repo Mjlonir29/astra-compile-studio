@@ -153,17 +153,17 @@ function AutomatonSvg({
               <g key={s} transform={`translate(${p.x}, ${p.y})`}>
                 <circle
                   r={19}
-                  fill={isActive ? 'rgba(52, 211, 153, 0.25)' : '#0d1322'}
-                  stroke={isActive ? '#34d399' : isAccept ? '#38bdf8' : 'rgba(148, 163, 184, 0.5)'}
+                  fill={isActive ? 'rgba(16, 185, 129, 0.22)' : 'var(--bg-elevated)'}
+                  stroke={isActive ? 'var(--accent-emerald)' : isAccept ? 'var(--accent-cyan)' : 'rgba(148, 163, 184, 0.5)'}
                   strokeWidth={isActive ? 2.5 : 1.6}
                 />
                 {isAccept && (
-                  <circle r={14.5} fill="none" stroke="#38bdf8" strokeWidth={1.2} />
+                  <circle r={14.5} fill="none" stroke="var(--accent-cyan)" strokeWidth={1.2} />
                 )}
                 <text
                   textAnchor="middle"
                   dy={4}
-                  fill="#f1f5f9"
+                  fill="var(--text-primary)"
                   fontSize={11}
                   fontWeight={700}
                   fontFamily="JetBrains Mono, monospace"

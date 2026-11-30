@@ -130,11 +130,11 @@ export const TargetRegAllocView: React.FC<Props> = ({ result }) => {
                 const fill = REG_COLORS[reg] ?? '#fb7185';
                 return (
                   <g key={name} transform={`translate(${pos.x}, ${pos.y})`}>
-                    <circle r={19} fill="#0d1322" stroke={fill} strokeWidth={2.2} />
+                    <circle r={19} fill="var(--bg-elevated)" stroke={fill} strokeWidth={2.2} />
                     <text
                       textAnchor="middle"
                       y={-1}
-                      fill="#f1f5f9"
+                      fill="var(--text-primary)"
                       fontSize={9.5}
                       fontWeight={600}
                       fontFamily="JetBrains Mono, monospace"

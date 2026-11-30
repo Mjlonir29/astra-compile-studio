@@ -239,15 +239,16 @@ export const IrOptimizerView: React.FC<Props> = ({ result }) => {
                       width={boxW}
                       height={boxH}
                       rx={8}
-                      fill="#111a2e"
-                      stroke="rgba(56, 189, 248, 0.45)"
+                      fill="var(--bg-elevated)"
+                      stroke="var(--accent-cyan)"
+                      strokeOpacity={0.5}
                       strokeWidth={1.3}
                     />
-                    <rect width={boxW} height={24} rx={8} fill="rgba(56, 189, 248, 0.14)" />
+                    <rect width={boxW} height={24} rx={8} fill="rgba(34, 211, 238, 0.14)" />
                     <text
                       x={10}
                       y={16}
-                      fill="#38bdf8"
+                      fill="var(--accent-cyan)"
                       fontSize={11}
                       fontWeight={700}
                       fontFamily="JetBrains Mono, monospace"
@@ -259,7 +260,7 @@ export const IrOptimizerView: React.FC<Props> = ({ result }) => {
                         key={idx}
                         x={10}
                         y={42 + idx * 16}
-                        fill="#cbd5e1"
+                        fill="var(--text-primary)"
                         fontSize={10.5}
                         fontFamily="JetBrains Mono, monospace"
                       >
