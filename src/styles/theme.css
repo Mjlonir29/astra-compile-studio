@@ -158,6 +158,10 @@ body,
   background: var(--accent-cyan);
 }
 
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 .studio-shell {
   display: flex;
   flex-direction: column;
@@ -231,6 +235,7 @@ body,
   background: rgba(34, 211, 238, 0.12);
   color: var(--accent-cyan);
   border: 1px solid rgba(34, 211, 238, 0.28);
+  white-space: nowrap;
 }
 
 .mode-switcher {
@@ -745,6 +750,7 @@ body,
   font-size: 10.5px;
   font-weight: 600;
   font-family: var(--font-mono);
+  white-space: nowrap;
 }
 
 .badge-cyan {
@@ -910,7 +916,12 @@ body,
     grid-template-columns: 185px 1fr 1fr;
   }
   .grid-2,
-  .grid-3,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
   .tour-grid {
     grid-template-columns: 1fr;
   }
