@@ -30,7 +30,7 @@
   --aurora-c: rgba(16, 185, 129, 0.08);
   --grid-line: rgba(34, 197, 94, 0.045);
 
-  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
@@ -240,11 +240,12 @@ body,
   flex-direction: column;
   height: 100vh;
   width: 100vw;
-  /* Stadium Floodlight Glow + Subtle Pitch Yard Stripes */
+  /* Study × Sports Hybrid Canvas: Stadium Floodlight + Varsity Notebook Margin + Pitch Yard Stripes */
   background:
     radial-gradient(ellipse 64% 44% at 10% 0%, var(--aurora-a), transparent 72%),
     radial-gradient(ellipse 60% 44% at 90% 0%, var(--aurora-b), transparent 72%),
     radial-gradient(ellipse 45% 36% at 50% 100%, var(--aurora-c), transparent 72%),
+    linear-gradient(90deg, transparent 54px, rgba(239, 68, 68, 0.12) 54px, rgba(239, 68, 68, 0.12) 55.5px, transparent 55.5px),
     repeating-linear-gradient(
       90deg,
       transparent 0px,
@@ -254,7 +255,7 @@ body,
     ),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
     var(--bg-root);
-  background-size: auto, auto, auto, auto, 56px 56px, auto;
+  background-size: auto, auto, auto, auto, auto, 56px 56px, auto;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -318,8 +319,10 @@ body,
 .brand-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 15.5px;
-  letter-spacing: -0.02em;
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -595,10 +598,12 @@ body,
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.2vw, 42px);
-  line-height: 1.08;
+  font-size: clamp(34px, 3.8vw, 50px);
+  line-height: 1.02;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   margin: 0 0 12px 0;
 }
 
@@ -667,13 +672,18 @@ body,
 
 .metric-val {
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 22px;
   font-weight: 800;
+  letter-spacing: 0.01em;
   color: var(--text-primary);
 }
 
 .metric-lbl {
-  font-size: 10.5px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -1077,15 +1087,31 @@ body,
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   margin: 0 0 11px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   color: var(--text-primary);
+}
+
+.varsity-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 4px;
+  transform: skewX(-10deg);
 }
 
 .data-table {

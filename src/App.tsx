@@ -263,7 +263,7 @@ export function App() {
               <span className="brand-gradient">AstraCompile</span>
               <span className="brand-badge">
                 <span className="live-dot" />
-                Arena IDE
+                Varsity
               </span>
             </div>
           </button>
@@ -275,28 +275,28 @@ export function App() {
             onClick={() => setMode('home')}
           >
             <Home size={13} />
-            Overview
+            Playbook
           </button>
           <button
             className={`mode-btn ${mode === 'ide' ? 'active' : ''}`}
             onClick={() => setMode('ide')}
           >
             <TerminalSquare size={13} />
-            Compiler IDE
+            Compiler Pitch
           </button>
           <button
             className={`mode-btn ${mode === 'automata' ? 'active' : ''}`}
             onClick={() => setMode('automata')}
           >
             <Workflow size={13} />
-            Automata Lab
+            Automata Drill
           </button>
           <button
             className={`mode-btn ${mode === 'parsing' ? 'active' : ''}`}
             onClick={() => setMode('parsing')}
           >
             <GitBranch size={13} />
-            Parsing Lab
+            Parsing Tactics
           </button>
           <button
             className={`mode-btn ${mode === 'cousins' ? 'active' : ''}`}

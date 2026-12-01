@@ -83,12 +83,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* Broadcast Scoreboard Ticker */}
         <div className="scoreboard-strip">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span className="badge badge-indigo" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <span className="varsity-tag" style={{ background: 'rgba(239, 68, 68, 0.2)', color: 'var(--accent-indigo)', border: '1px solid rgba(239, 68, 68, 0.38)' }}>
               <span className="live-dot" />
-              MATCHDAY LIVE
+              VARSITY MATCHDAY
             </span>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 12.5 }}>
-              COMPILER ARENA • BTS50114 &amp; BTS59118
+            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, letterSpacing: '0.03em' }}>
+              STUDY × SPORTS COMPILER ARENA • BTS50114 &amp; BTS59118
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-mono)', fontSize: 11 }}>
@@ -111,18 +111,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div>
             <div className="hero-eyebrow">
               <GraduationCap size={14} />
-              Brainware University • B.Tech CSE (Sem V) • Championship Edition
+              Brainware University • B.Tech CSE (Sem V) • Varsity Edition
             </div>
 
             <h1 className="hero-title">
-              Mini IDE with{' '}
-              <span className="brand-gradient">Stadium-Speed Compiler Integration</span>
+              Study Playbook ×{' '}
+              <span className="brand-gradient">Championship Compiler Arena</span>
             </h1>
 
             <p className="hero-subtitle">
-              Where championship precision meets compiler engineering. Write <strong>MiniC</strong> code,
-              sprint through all 8 compilation phases in milliseconds, visualize NFA/DFA &amp; AST plays,
-              and run 1/2-pass assemblers &amp; loaders directly on the pitch.
+              Where academic compiler theory meets stadium speed. Write <strong>MiniC</strong> code,
+              pass cleanly through all 8 compiler innings in milliseconds, scout NFA/DFA &amp; AST formations,
+              and execute 1/2-pass assemblers &amp; loaders right on the pitch.
             </p>
 
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -131,22 +131,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={() => onLaunchIde('ast', LIVE_SNIPPETS[selectedIdx].exampleId)}
               >
                 <Play size={15} fill="currentColor" />
-                Kick Off IDE
+                Enter Compiler Pitch
               </button>
               <button className="btn btn-lg" onClick={onOpenSyllabus}>
                 <BookOpen size={15} color="var(--accent-amber)" />
-                Viva Tour &amp; Syllabus
+                Study Playbook &amp; Viva
               </button>
             </div>
 
             {/* Animated Cricket & Football Stadium Motion Strip */}
-            <div className="stadium-arena" title="Live Compiler Match Animation">
-              <svg width="100%" height="78" viewBox="0 0 540 78" preserveAspectRatio="xMidYMid meet">
+            <div className="stadium-arena" title="Live Study × Sports Compiler Pitch Animation">
+              <svg width="100%" height="84" viewBox="0 0 540 84" preserveAspectRatio="xMidYMid meet">
                 {/* Pitch Center & Yard Markings */}
-                <line x1="270" y1="6" x2="270" y2="72" stroke="rgba(34, 197, 94, 0.25)" strokeWidth="1.5" strokeDasharray="4 4" />
+                <line x1="270" y1="6" x2="270" y2="78" stroke="rgba(34, 197, 94, 0.25)" strokeWidth="1.5" strokeDasharray="4 4" />
                 <circle cx="270" cy="40" r="22" fill="none" stroke="rgba(34, 197, 94, 0.22)" strokeWidth="1.4" />
-                <path d="M 38 62 Q 155 4 268 52" fill="none" stroke="rgba(34, 197, 94, 0.22)" strokeWidth="1.3" strokeDasharray="3 4" />
-                <path d="M 500 58 Q 390 2 280 48" fill="none" stroke="rgba(239, 68, 68, 0.24)" strokeWidth="1.3" strokeDasharray="3 4" />
+                <path d="M 38 62 Q 155 4 268 52" fill="none" stroke="rgba(34, 197, 94, 0.24)" strokeWidth="1.4" strokeDasharray="3 4" />
+                <path d="M 500 58 Q 390 2 280 48" fill="none" stroke="rgba(239, 68, 68, 0.26)" strokeWidth="1.4" strokeDasharray="3 4" />
+
+                {/* Academic Pass Labels Along the Pitch */}
+                <text x="90" y="75" fill="var(--accent-cyan)" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">LEX</text>
+                <text x="165" y="75" fill="var(--accent-cyan)" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">PARSE</text>
+                <text x="348" y="75" fill="var(--accent-indigo)" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">OPT</text>
+                <text x="418" y="75" fill="var(--accent-indigo)" fontSize="9" fontWeight="700" fontFamily="JetBrains Mono, monospace">CODEGEN</text>
 
                 {/* Left: Football Goal & Kicker Arc */}
                 <rect x="10" y="24" width="22" height="38" rx="3" fill="none" stroke="var(--accent-cyan)" strokeWidth="2" />
@@ -313,9 +319,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* Interactive 8-Stage Pipeline Rail */}
         <section>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10 }}>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 16, margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Trophy size={16} color="var(--accent-amber)" />
-              Interactive 8-Stage Match Playbook
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, letterSpacing: '0.02em', textTransform: 'uppercase', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Trophy size={17} color="var(--accent-amber)" />
+              8-Stage Study &amp; Match Playbook
             </h2>
             <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
               Click any stage to jump straight into its live analyzer
@@ -353,8 +359,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
         {/* 4 Core Workbench Modules */}
         <section>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 16, margin: '0 0 10px 0' }}>
-            Integrated Syllabus Arenas
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, letterSpacing: '0.02em', textTransform: 'uppercase', margin: '0 0 10px 0' }}>
+            Varsity Syllabus Training Grounds
           </h2>
           <div className="module-grid">
             <button className="module-card" onClick={() => onLaunchIde('ast')}>

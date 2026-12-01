@@ -119,11 +119,11 @@ export const SyllabusMapModal: React.FC<Props> = ({ onClose, onNavigate }) => {
               <span className="badge badge-cyan">B.Tech CSE • Semester V</span>
               <span className="badge badge-indigo">BTS50114 &amp; BTS59118</span>
             </div>
-            <h2 style={{ fontFamily: 'var(--font-display)', margin: '4px 0 2px', fontSize: 19 }}>
-              Mini IDE with Compiler Integration
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 800, fontStyle: 'italic', textTransform: 'uppercase', letterSpacing: '0.02em', margin: '4px 0 2px' }}>
+              Varsity Study Playbook &amp; Compiler Arena
             </h2>
             <div style={{ color: 'var(--text-secondary)', fontSize: 12 }}>
-              Brainware University — Interactive Viva Tour &amp; Syllabus Coverage Matrix
+              Brainware University — Interactive Viva Match Drills &amp; Syllabus Coverage Matrix
             </div>
           </div>
           <button className="btn btn-sm" onClick={onClose}>
