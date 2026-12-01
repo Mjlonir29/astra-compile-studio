@@ -6,10 +6,12 @@ import {
   Cpu,
   GitBranch,
   GraduationCap,
+  Home,
   Layers,
   Moon,
   PanelLeft,
   Play,
+  Search,
   Sparkles,
   Sun,
   Table2,
@@ -21,8 +23,10 @@ import { compileProgram } from './compiler/pipeline';
 import { CompilerPhaseId, VmResult } from './compiler/types';
 import { runVirtualMachine } from './compiler/vm';
 import { CodeEditor, CodeEditorHandle } from './components/CodeEditor';
+import { CommandPalette } from './components/CommandPalette';
 import { ConsolePanel } from './components/ConsolePanel';
 import { FileExplorer } from './components/FileExplorer';
+import { LandingPage } from './components/LandingPage';
 import { AstSvgViewer } from './components/inspector/AstSvgViewer';
 import { IrOptimizerView } from './components/inspector/IrOptimizerView';
 import { PreprocessorLexerView } from './components/inspector/PreprocessorLexerView';
@@ -37,7 +41,7 @@ import { SyllabusMapModal } from './components/SyllabusMapModal';
 const STORAGE_KEY = 'astra_compile_ide_files_v1';
 const THEME_KEY = 'astra_compile_theme_v1';
 
-type StudioMode = 'ide' | 'automata' | 'parsing' | 'cousins';
+type StudioMode = 'home' | 'ide' | 'automata' | 'parsing' | 'cousins';
 type InspectorTab = 'lexer' | 'ast' | 'symbols' | 'ir' | 'codegen' | 'vm';
 type ThemeMode = 'aurora' | 'daylight';
 
@@ -88,11 +92,12 @@ export function App() {
   });
 
   const [activeFileId, setActiveFileId] = useState<string>(() => files[0]?.id ?? DEFAULT_EXAMPLES[0].id);
-  const [mode, setMode] = useState<StudioMode>('ide');
+  const [mode, setMode] = useState<StudioMode>('home');
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('ast');
   const [vmResult, setVmResult] = useState<VmResult | null>(null);
   const [inputQueue, setInputQueue] = useState<string[]>([]);
   const [showSyllabus, setShowSyllabus] = useState(false);
+  const [showPalette, setShowPalette] = useState(false);
   const [showSidebar, setShowSidebar] = useState(true);
   const [sweepKey, setSweepKey] = useState(1);
 
@@ -111,6 +116,17 @@ export function App() {
       // ignore
     }
   }, [theme]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setShowPalette((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     try {
@@ -200,6 +216,20 @@ export function App() {
     }
   };
 
+  const handleLaunchIde = (tab?: string, exampleId?: string, customCode?: string) => {
+    setMode('ide');
+    if (tab) setInspectorTab(tab as InspectorTab);
+    if (exampleId) {
+      handleSelectExample(exampleId);
+    } else if (customCode !== undefined) {
+      const targetId = activeFile.id;
+      setFiles((prev) => prev.map((f) => (f.id === targetId ? { ...f, code: customCode } : f)));
+      handleRun([], customCode);
+    } else {
+      handleRun([]);
+    }
+  };
+
   return (
     <div className="studio-shell">
       {/* Topbar */}
@@ -215,16 +245,25 @@ export function App() {
               <PanelLeft size={15} />
             </button>
           )}
-          <div className="brand-logo">
-            <Cpu size={16} strokeWidth={2.3} />
-          </div>
-          <div className="brand-title">
-            <span className="brand-gradient">AstraCompile</span>
-            <span className="brand-badge">Mini IDE</span>
-          </div>
+          <button className="brand-btn" onClick={() => setMode('home')} title="Go to Project Overview">
+            <div className="brand-logo">
+              <Cpu size={16} strokeWidth={2.3} />
+            </div>
+            <div className="brand-title">
+              <span className="brand-gradient">AstraCompile</span>
+              <span className="brand-badge">Mini IDE</span>
+            </div>
+          </button>
         </div>
 
         <nav className="mode-switcher">
+          <button
+            className={`mode-btn ${mode === 'home' ? 'active' : ''}`}
+            onClick={() => setMode('home')}
+          >
+            <Home size={13} />
+            Overview
+          </button>
           <button
             className={`mode-btn ${mode === 'ide' ? 'active' : ''}`}
             onClick={() => setMode('ide')}
@@ -257,9 +296,19 @@ export function App() {
 
         <div className="topbar-actions">
           <button
+            className="btn btn-sm"
+            onClick={() => setShowPalette(true)}
+            title="Quick Jump Command Palette (Ctrl+K)"
+          >
+            <Search size={12} color="var(--accent-cyan)" />
+            Quick Jump
+            <span className="kbd-chip">Ctrl+K</span>
+          </button>
+
+          <button
             className="btn btn-ghost btn-sm"
             onClick={() => setTheme((t) => (t === 'aurora' ? 'daylight' : 'aurora'))}
-            title={theme === 'aurora' ? 'Switch to Daylight Projector Theme' : 'Switch to Aurora Dark Theme'}
+            title={theme === 'aurora' ? 'Switch to Formal Light Theme' : 'Switch to Formal Dark Theme'}
             style={{ padding: '6px 8px' }}
           >
             {theme === 'aurora' ? <Sun size={14} color="var(--accent-amber)" /> : <Moon size={14} color="var(--accent-indigo)" />}
@@ -267,7 +316,7 @@ export function App() {
 
           <button className="btn" onClick={() => setShowSyllabus(true)}>
             <GraduationCap size={14} color="var(--accent-cyan)" />
-            Project &amp; Syllabus
+            Syllabus
           </button>
 
           {mode === 'ide' && (
@@ -277,7 +326,7 @@ export function App() {
                 value={activeFile.id}
                 onChange={(e) => handleSelectExample(e.target.value)}
                 title="Switch Example / File"
-                style={{ maxWidth: 195 }}
+                style={{ maxWidth: 180 }}
               >
                 {files.map((f) => (
                   <option key={f.id} value={f.id}>
@@ -337,7 +386,15 @@ export function App() {
         </div>
       )}
 
-      {/* Main Workspace */}
+      {/* Active Mode View */}
+      {mode === 'home' && (
+        <LandingPage
+          onLaunchIde={handleLaunchIde}
+          onSwitchMode={(next) => setMode(next)}
+          onOpenSyllabus={() => setShowSyllabus(true)}
+        />
+      )}
+
       {mode === 'ide' && (
         <main className={`ide-workspace ${showSidebar ? '' : 'no-sidebar'}`}>
           {showSidebar && (
@@ -462,6 +519,20 @@ export function App() {
             }
             if (nextTab) setInspectorTab(nextTab as InspectorTab);
           }}
+        />
+      )}
+
+      {showPalette && (
+        <CommandPalette
+          files={files}
+          onClose={() => setShowPalette(false)}
+          onSelectFile={handleSelectExample}
+          onSwitchMode={(nextMode, nextTab) => {
+            setMode(nextMode);
+            if (nextTab) setInspectorTab(nextTab as InspectorTab);
+          }}
+          onToggleTheme={() => setTheme((t) => (t === 'aurora' ? 'daylight' : 'aurora'))}
+          onOpenSyllabus={() => setShowSyllabus(true)}
         />
       )}
     </div>

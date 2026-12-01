@@ -71,12 +71,12 @@ const lightHighlight = HighlightStyle.define([
 
 const darkTheme = EditorView.theme(
   {
-    '&': { backgroundColor: '#060a14', color: '#e2e8f0', height: '100%' },
-    '.cm-content': { caretColor: '#22d3ee', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
-    '.cm-gutters': { backgroundColor: '#060a14', color: '#475569', borderRight: '1px solid rgba(148, 163, 184, 0.1)' },
-    '.cm-activeLineGutter': { backgroundColor: 'rgba(34, 211, 238, 0.08)', color: '#22d3ee' },
-    '.cm-activeLine': { backgroundColor: 'rgba(34, 211, 238, 0.04)' },
-    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(34, 211, 238, 0.22)' },
+    '&': { backgroundColor: '#080c15', color: '#f1f5f9', height: '100%' },
+    '.cm-content': { caretColor: '#2dd4bf', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
+    '.cm-gutters': { backgroundColor: '#080c15', color: '#475569', borderRight: '1px solid rgba(148, 163, 184, 0.1)' },
+    '.cm-activeLineGutter': { backgroundColor: 'rgba(45, 212, 191, 0.08)', color: '#2dd4bf' },
+    '.cm-activeLine': { backgroundColor: 'rgba(45, 212, 191, 0.04)' },
+    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(45, 212, 191, 0.22)' },
   },
   { dark: true }
 );
