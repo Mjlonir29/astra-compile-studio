@@ -190,7 +190,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
                 <button
                   className="btn btn-sm btn-emerald"
-                  onClick={() => onLaunchIde('vm', undefined, draftCode)}
+                  onClick={() => {
+                    const currentPreset = LIVE_SNIPPETS[selectedIdx];
+                    if (draftCode === currentPreset.code) {
+                      onLaunchIde('vm', currentPreset.exampleId);
+                    } else {
+                      onLaunchIde('vm', undefined, draftCode);
+                    }
+                  }}
                 >
                   Inspect in Full IDE <ArrowRight size={12} />
                 </button>

@@ -222,8 +222,18 @@ export function App() {
     if (exampleId) {
       handleSelectExample(exampleId);
     } else if (customCode !== undefined) {
-      const targetId = activeFile.id;
-      setFiles((prev) => prev.map((f) => (f.id === targetId ? { ...f, code: customCode } : f)));
+      const sandboxId = 'sandbox.mc';
+      setFiles((prev) => {
+        const exists = prev.some((f) => f.id === sandboxId);
+        if (exists) {
+          return prev.map((f) => (f.id === sandboxId ? { ...f, code: customCode } : f));
+        }
+        return [
+          ...prev,
+          { id: sandboxId, name: 'sandbox.mc', title: 'Live Sandbox', subtitle: 'From Overview Sandbox', code: customCode },
+        ];
+      });
+      setActiveFileId(sandboxId);
       handleRun([], customCode);
     } else {
       handleRun([]);
@@ -320,25 +330,10 @@ export function App() {
           </button>
 
           {mode === 'ide' && (
-            <>
-              <select
-                className="select-input"
-                value={activeFile.id}
-                onChange={(e) => handleSelectExample(e.target.value)}
-                title="Switch Example / File"
-                style={{ maxWidth: 180 }}
-              >
-                {files.map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.name} — {f.title}
-                  </option>
-                ))}
-              </select>
-              <button className="btn btn-primary" onClick={() => handleRun()} title="Compile & Execute (Ctrl+Enter)">
-                <Play size={12} fill="currentColor" />
-                Run
-              </button>
-            </>
+            <button className="btn btn-primary" onClick={() => handleRun()} title="Compile & Execute (Ctrl+Enter)">
+              <Play size={12} fill="currentColor" />
+              Run
+            </button>
           )}
         </div>
       </header>
@@ -412,8 +407,19 @@ export function App() {
           <section className="center-column">
             <div className="editor-container">
               <div className="panel-header">
-                <span>{activeFile.name}</span>
-                <span style={{ fontSize: 10.5, color: 'var(--text-muted)', textTransform: 'none', fontFamily: 'var(--font-mono)' }}>
+                <span style={{ whiteSpace: 'nowrap' }}>{activeFile.name}</span>
+                <span
+                  style={{
+                    fontSize: 10.5,
+                    color: 'var(--text-muted)',
+                    textTransform: 'none',
+                    fontFamily: 'var(--font-mono)',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    marginLeft: 12,
+                  }}
+                >
                   Ctrl+Enter • {activeFile.subtitle}
                 </span>
               </div>
