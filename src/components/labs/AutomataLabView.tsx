@@ -58,7 +58,7 @@ function AutomatonSvg({
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
           <defs>
             <marker id={`arrow-${title.replace(/\s+/g, '')}`} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-              <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8" />
+              <path d="M0,0 L8,4 L0,8 Z" fill="#22c55e" />
             </marker>
           </defs>
 
@@ -69,7 +69,7 @@ function AutomatonSvg({
               y1={pos.get(graph.startState)!.y}
               x2={pos.get(graph.startState)!.x - 22}
               y2={pos.get(graph.startState)!.y}
-              stroke="#34d399"
+              stroke="#22c55e"
               strokeWidth={2}
               markerEnd={`url(#arrow-${title.replace(/\s+/g, '')})`}
             />
@@ -124,7 +124,7 @@ function AutomatonSvg({
                 <path
                   d={`M ${sx} ${sy} Q ${cx} ${cy} ${ex} ${ey}`}
                   fill="none"
-                  stroke={g.symbols.includes('ε') ? 'rgba(192, 132, 252, 0.65)' : 'rgba(56, 189, 248, 0.55)'}
+                  stroke={g.symbols.includes('ε') ? 'rgba(239, 68, 68, 0.72)' : 'rgba(34, 197, 94, 0.65)'}
                   strokeWidth={1.5}
                   strokeDasharray={g.symbols.includes('ε') ? '4 3' : undefined}
                   markerEnd={`url(#arrow-${title.replace(/\s+/g, '')})`}
@@ -133,7 +133,7 @@ function AutomatonSvg({
                   x={cx}
                   y={cy - 4}
                   textAnchor="middle"
-                  fill={g.symbols.includes('ε') ? '#c084fc' : '#fbbf24'}
+                  fill={g.symbols.includes('ε') ? '#fb7185' : '#f59e0b'}
                   fontSize={10}
                   fontWeight={600}
                   fontFamily="JetBrains Mono, monospace"

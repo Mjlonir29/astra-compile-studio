@@ -46,49 +46,49 @@ const miniCLanguage = StreamLanguage.define({
 });
 
 const darkHighlight = HighlightStyle.define([
-  { tag: t.keyword, color: '#c084fc', fontWeight: '600' },
-  { tag: t.typeName, color: '#22d3ee', fontWeight: '600' },
-  { tag: t.variableName, color: '#e2e8f0' },
+  { tag: t.keyword, color: '#fb7185', fontWeight: '600' },
+  { tag: t.typeName, color: '#22c55e', fontWeight: '600' },
+  { tag: t.variableName, color: '#f1f5f9' },
   { tag: t.number, color: '#f59e0b' },
-  { tag: t.bool, color: '#fb7185', fontWeight: '600' },
-  { tag: t.string, color: '#10b981' },
-  { tag: t.comment, color: '#64748b', fontStyle: 'italic' },
-  { tag: t.meta, color: '#f472b6', fontWeight: '600' },
-  { tag: t.operator, color: '#7dd3fc' },
+  { tag: t.bool, color: '#ef4444', fontWeight: '600' },
+  { tag: t.string, color: '#4ade80' },
+  { tag: t.comment, color: '#6c8276', fontStyle: 'italic' },
+  { tag: t.meta, color: '#f43f5e', fontWeight: '600' },
+  { tag: t.operator, color: '#86efac' },
 ]);
 
 const lightHighlight = HighlightStyle.define([
-  { tag: t.keyword, color: '#7c3aed', fontWeight: '600' },
-  { tag: t.typeName, color: '#0284c7', fontWeight: '600' },
-  { tag: t.variableName, color: '#0f172a' },
+  { tag: t.keyword, color: '#dc2626', fontWeight: '600' },
+  { tag: t.typeName, color: '#16a34a', fontWeight: '600' },
+  { tag: t.variableName, color: '#0b1912' },
   { tag: t.number, color: '#d97706', fontWeight: '500' },
   { tag: t.bool, color: '#e11d48', fontWeight: '600' },
-  { tag: t.string, color: '#059669' },
-  { tag: t.comment, color: '#64748b', fontStyle: 'italic' },
-  { tag: t.meta, color: '#db2777', fontWeight: '600' },
-  { tag: t.operator, color: '#2563eb' },
+  { tag: t.string, color: '#15803d' },
+  { tag: t.comment, color: '#647c6e', fontStyle: 'italic' },
+  { tag: t.meta, color: '#be123c', fontWeight: '600' },
+  { tag: t.operator, color: '#16a34a' },
 ]);
 
 const darkTheme = EditorView.theme(
   {
-    '&': { backgroundColor: '#080c15', color: '#f1f5f9', height: '100%' },
-    '.cm-content': { caretColor: '#2dd4bf', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
-    '.cm-gutters': { backgroundColor: '#080c15', color: '#475569', borderRight: '1px solid rgba(148, 163, 184, 0.1)' },
-    '.cm-activeLineGutter': { backgroundColor: 'rgba(45, 212, 191, 0.08)', color: '#2dd4bf' },
-    '.cm-activeLine': { backgroundColor: 'rgba(45, 212, 191, 0.04)' },
-    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(45, 212, 191, 0.22)' },
+    '&': { backgroundColor: '#060c09', color: '#f8fafc', height: '100%' },
+    '.cm-content': { caretColor: '#22c55e', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
+    '.cm-gutters': { backgroundColor: '#060c09', color: '#52685b', borderRight: '1px solid rgba(134, 239, 172, 0.1)' },
+    '.cm-activeLineGutter': { backgroundColor: 'rgba(34, 197, 94, 0.1)', color: '#22c55e' },
+    '.cm-activeLine': { backgroundColor: 'rgba(34, 197, 94, 0.05)' },
+    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(239, 68, 68, 0.24)' },
   },
   { dark: true }
 );
 
 const lightTheme = EditorView.theme(
   {
-    '&': { backgroundColor: '#f8fafc', color: '#0f172a', height: '100%' },
-    '.cm-content': { caretColor: '#0284c7', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
-    '.cm-gutters': { backgroundColor: '#f1f5f9', color: '#94a3b8', borderRight: '1px solid rgba(15, 23, 42, 0.08)' },
-    '.cm-activeLineGutter': { backgroundColor: 'rgba(2, 132, 199, 0.08)', color: '#0284c7' },
-    '.cm-activeLine': { backgroundColor: 'rgba(2, 132, 199, 0.04)' },
-    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(2, 132, 199, 0.18)' },
+    '&': { backgroundColor: '#f6faf7', color: '#0b1912', height: '100%' },
+    '.cm-content': { caretColor: '#16a34a', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
+    '.cm-gutters': { backgroundColor: '#edf5ef', color: '#647c6e', borderRight: '1px solid rgba(15, 45, 28, 0.08)' },
+    '.cm-activeLineGutter': { backgroundColor: 'rgba(22, 163, 74, 0.1)', color: '#16a34a' },
+    '.cm-activeLine': { backgroundColor: 'rgba(22, 163, 74, 0.05)' },
+    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(220, 38, 38, 0.16)' },
   },
   { dark: false }
 );

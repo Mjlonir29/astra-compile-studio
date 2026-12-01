@@ -261,7 +261,10 @@ export function App() {
             </div>
             <div className="brand-title">
               <span className="brand-gradient">AstraCompile</span>
-              <span className="brand-badge">Mini IDE</span>
+              <span className="brand-badge">
+                <span className="live-dot" />
+                Arena IDE
+              </span>
             </div>
           </button>
         </div>
@@ -332,7 +335,7 @@ export function App() {
           {mode === 'ide' && (
             <button className="btn btn-primary" onClick={() => handleRun()} title="Compile & Execute (Ctrl+Enter)">
               <Play size={12} fill="currentColor" />
-              Run
+              Kick Off
             </button>
           )}
         </div>

@@ -198,10 +198,10 @@ export const IrOptimizerView: React.FC<Props> = ({ result }) => {
             <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`}>
               <defs>
                 <marker id="cfgArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8" />
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#22c55e" />
                 </marker>
                 <marker id="cfgBranchArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#fbbf24" />
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#ef4444" />
                 </marker>
               </defs>
 
@@ -223,7 +223,7 @@ export const IrOptimizerView: React.FC<Props> = ({ result }) => {
                     key={i}
                     d={pathD}
                     fill="none"
-                    stroke={e.kind === 'branch-false' ? '#fbbf24' : e.kind === 'jump' ? '#c084fc' : '#38bdf8'}
+                    stroke={e.kind === 'branch-false' ? '#ef4444' : e.kind === 'jump' ? '#f59e0b' : '#22c55e'}
                     strokeWidth={1.6}
                     strokeDasharray={e.kind === 'branch-false' ? '5 3' : undefined}
                     markerEnd={e.kind === 'branch-false' ? 'url(#cfgBranchArrow)' : 'url(#cfgArrow)'}
