@@ -375,8 +375,8 @@ body,
 .mode-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
+  gap: 5px;
+  padding: 5px 10px;
   border-radius: 7px;
   border: none;
   background: transparent;

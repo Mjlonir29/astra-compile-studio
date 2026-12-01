@@ -303,7 +303,7 @@ export function App() {
             onClick={() => setMode('cousins')}
           >
             <Binary size={13} />
-            Assembler &amp; Loaders
+            Assembler
           </button>
         </nav>
 
@@ -314,7 +314,6 @@ export function App() {
             title="Quick Jump Command Palette (Ctrl+K)"
           >
             <Search size={12} color="var(--accent-cyan)" />
-            Quick Jump
             <span className="kbd-chip">Ctrl+K</span>
           </button>
 
