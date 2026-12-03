@@ -9,7 +9,6 @@ import {
   Home,
   Layers,
   Moon,
-  PanelLeft,
   Play,
   Search,
   Sparkles,
@@ -25,7 +24,7 @@ import { runVirtualMachine } from './compiler/vm';
 import { CodeEditor, CodeEditorHandle } from './components/CodeEditor';
 import { CommandPalette } from './components/CommandPalette';
 import { ConsolePanel } from './components/ConsolePanel';
-import { FileExplorer } from './components/FileExplorer';
+import { EditorFileTabs } from './components/EditorFileTabs';
 import { LandingPage } from './components/LandingPage';
 import { AstSvgViewer } from './components/inspector/AstSvgViewer';
 import { IrOptimizerView } from './components/inspector/IrOptimizerView';
@@ -98,7 +97,7 @@ export function App() {
   const [inputQueue, setInputQueue] = useState<string[]>([]);
   const [showSyllabus, setShowSyllabus] = useState(false);
   const [showPalette, setShowPalette] = useState(false);
-  const [showSidebar, setShowSidebar] = useState(true);
+  const [consoleCollapsed, setConsoleCollapsed] = useState(false);
   const [sweepKey, setSweepKey] = useState(1);
 
   const editorRef = useRef<CodeEditorHandle>(null);
@@ -153,6 +152,7 @@ export function App() {
   const handleRun = useCallback(
     (overrideInputs?: string[], overrideCode?: string) => {
       setSweepKey((k) => k + 1);
+      setConsoleCollapsed(false);
       const sourceToRun = overrideCode ?? activeFile.code;
       const fresh = compileProgram(sourceToRun);
       if (!fresh.success) {
@@ -245,16 +245,6 @@ export function App() {
       {/* Topbar */}
       <header className="topbar">
         <div className="brand">
-          {mode === 'ide' && (
-            <button
-              className="btn btn-ghost btn-sm"
-              onClick={() => setShowSidebar((v) => !v)}
-              title="Toggle File Explorer"
-              style={{ padding: '5px 6px' }}
-            >
-              <PanelLeft size={15} />
-            </button>
-          )}
           <button className="brand-btn" onClick={() => setMode('home')} title="Go to Project Overview">
             <div className="brand-logo">
               <Cpu size={16} strokeWidth={2.3} />
@@ -393,113 +383,97 @@ export function App() {
       )}
 
       {mode === 'ide' && (
-        <main className={`ide-workspace ${showSidebar ? '' : 'no-sidebar'}`}>
-          {showSidebar && (
-            <FileExplorer
-              files={files}
-              activeId={activeFile.id}
-              activeCode={activeFile.code}
-              onSelect={handleSelectExample}
-              onCreate={handleCreateFile}
-              onDelete={handleDeleteFile}
-              onImport={handleImportFile}
-            />
-          )}
-
-          <section className="center-column">
-            <div className="editor-container">
-              <div className="panel-header">
-                <span style={{ whiteSpace: 'nowrap' }}>{activeFile.name}</span>
-                <span
-                  style={{
-                    fontSize: 10.5,
-                    color: 'var(--text-muted)',
-                    textTransform: 'none',
-                    fontFamily: 'var(--font-mono)',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    marginLeft: 12,
-                  }}
-                >
-                  Ctrl+Enter • {activeFile.subtitle}
-                </span>
-              </div>
-              <CodeEditor
-                ref={editorRef}
-                value={activeFile.code}
-                onChange={handleCodeChange}
-                diagnostics={compilation.diagnostics}
-                theme={theme}
-                onRun={() => handleRun()}
+        <main className="zen-ide-shell">
+          <div className="zen-panes">
+            <section className="center-column">
+              <EditorFileTabs
+                files={files}
+                activeId={activeFile.id}
+                activeCode={activeFile.code}
+                onSelect={handleSelectExample}
+                onCreate={handleCreateFile}
+                onDelete={handleDeleteFile}
+                onImport={handleImportFile}
               />
-            </div>
+              <div className="editor-container" style={{ flex: 1 }}>
+                <CodeEditor
+                  ref={editorRef}
+                  value={activeFile.code}
+                  onChange={handleCodeChange}
+                  diagnostics={compilation.diagnostics}
+                  theme={theme}
+                  onRun={() => handleRun()}
+                />
+              </div>
+            </section>
 
-            <ConsolePanel
-              diagnostics={compilation.diagnostics}
-              vmResult={vmResult}
-              totalCompileMs={totalCompileMs}
-              onJumpToLine={(line, col) => editorRef.current?.jumpTo(line, col)}
-              onSubmitInput={handleSubmitInput}
-              onClear={() => setVmResult(null)}
-            />
-          </section>
+            <section className="inspector-column">
+              <div className="tabs-bar">
+                <button
+                  className={`tab-btn ${inspectorTab === 'lexer' ? 'active' : ''}`}
+                  onClick={() => setInspectorTab('lexer')}
+                >
+                  <Sparkles size={12} />
+                  Lexer
+                </button>
+                <button
+                  className={`tab-btn ${inspectorTab === 'ast' ? 'active' : ''}`}
+                  onClick={() => setInspectorTab('ast')}
+                >
+                  <GitBranch size={12} />
+                  AST
+                </button>
+                <button
+                  className={`tab-btn ${inspectorTab === 'symbols' ? 'active' : ''}`}
+                  onClick={() => setInspectorTab('symbols')}
+                >
+                  <Table2 size={12} />
+                  Symbols
+                </button>
+                <button
+                  className={`tab-btn ${inspectorTab === 'ir' ? 'active' : ''}`}
+                  onClick={() => setInspectorTab('ir')}
+                >
+                  <Layers size={12} />
+                  IR &amp; CFG
+                </button>
+                <button
+                  className={`tab-btn ${inspectorTab === 'codegen' ? 'active' : ''}`}
+                  onClick={() => setInspectorTab('codegen')}
+                >
+                  <Cpu size={12} />
+                  Codegen
+                </button>
+                <button
+                  className={`tab-btn ${inspectorTab === 'vm' ? 'active' : ''}`}
+                  onClick={() => setInspectorTab('vm')}
+                >
+                  <Activity size={12} />
+                  Debugger
+                </button>
+              </div>
 
-          <section className="inspector-column">
-            <div className="tabs-bar">
-              <button
-                className={`tab-btn ${inspectorTab === 'lexer' ? 'active' : ''}`}
-                onClick={() => setInspectorTab('lexer')}
-              >
-                <Sparkles size={12} />
-                Lexer
-              </button>
-              <button
-                className={`tab-btn ${inspectorTab === 'ast' ? 'active' : ''}`}
-                onClick={() => setInspectorTab('ast')}
-              >
-                <GitBranch size={12} />
-                AST
-              </button>
-              <button
-                className={`tab-btn ${inspectorTab === 'symbols' ? 'active' : ''}`}
-                onClick={() => setInspectorTab('symbols')}
-              >
-                <Table2 size={12} />
-                Symbols
-              </button>
-              <button
-                className={`tab-btn ${inspectorTab === 'ir' ? 'active' : ''}`}
-                onClick={() => setInspectorTab('ir')}
-              >
-                <Layers size={12} />
-                IR &amp; CFG
-              </button>
-              <button
-                className={`tab-btn ${inspectorTab === 'codegen' ? 'active' : ''}`}
-                onClick={() => setInspectorTab('codegen')}
-              >
-                <Cpu size={12} />
-                Codegen
-              </button>
-              <button
-                className={`tab-btn ${inspectorTab === 'vm' ? 'active' : ''}`}
-                onClick={() => setInspectorTab('vm')}
-              >
-                <Activity size={12} />
-                Debugger
-              </button>
-            </div>
+              <div className="inspector-body" key={inspectorTab}>
+                {inspectorTab === 'lexer' && <PreprocessorLexerView result={compilation} />}
+                {inspectorTab === 'ast' && <AstSvgViewer result={compilation} />}
+                {inspectorTab === 'symbols' && <SymbolTableView result={compilation} />}
+                {inspectorTab === 'ir' && <IrOptimizerView result={compilation} />}
+                {inspectorTab === 'codegen' && <TargetRegAllocView result={compilation} />}
+                {inspectorTab === 'vm' && <VmDebuggerView vmResult={vmResult} />}
+              </div>
+            </section>
+          </div>
 
-            <div className="inspector-body" key={inspectorTab}>
-              {inspectorTab === 'lexer' && <PreprocessorLexerView result={compilation} />}
-              {inspectorTab === 'ast' && <AstSvgViewer result={compilation} />}
-              {inspectorTab === 'symbols' && <SymbolTableView result={compilation} />}
-              {inspectorTab === 'ir' && <IrOptimizerView result={compilation} />}
-              {inspectorTab === 'codegen' && <TargetRegAllocView result={compilation} />}
-              {inspectorTab === 'vm' && <VmDebuggerView vmResult={vmResult} />}
-            </div>
-          </section>
+          <ConsolePanel
+            diagnostics={compilation.diagnostics}
+            vmResult={vmResult}
+            totalCompileMs={totalCompileMs}
+            collapsed={consoleCollapsed}
+            onToggleCollapse={() => setConsoleCollapsed((c) => !c)}
+            onJumpToLine={(line, col) => editorRef.current?.jumpTo(line, col)}
+            onSubmitInput={handleSubmitInput}
+            onClear={() => setVmResult(null)}
+          />
         </main>
       )}
 
