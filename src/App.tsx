@@ -1,8 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   Binary,
-  ChevronRight,
   Cpu,
   GitBranch,
   GraduationCap,
@@ -19,7 +18,7 @@ import {
 } from 'lucide-react';
 import { DEFAULT_EXAMPLES, ExampleFile } from './compiler/examples';
 import { compileProgram } from './compiler/pipeline';
-import { CompilerPhaseId, VmResult } from './compiler/types';
+import { VmResult } from './compiler/types';
 import { runVirtualMachine } from './compiler/vm';
 import { CodeEditor, CodeEditorHandle } from './components/CodeEditor';
 import { CommandPalette } from './components/CommandPalette';
@@ -29,6 +28,7 @@ import { LandingPage } from './components/LandingPage';
 import { AstSvgViewer } from './components/inspector/AstSvgViewer';
 import { IrOptimizerView } from './components/inspector/IrOptimizerView';
 import { PreprocessorLexerView } from './components/inspector/PreprocessorLexerView';
+import { StageCoachBar } from './components/inspector/StageCoachBar';
 import { SymbolTableView } from './components/inspector/SymbolTableView';
 import { TargetRegAllocView } from './components/inspector/TargetRegAllocView';
 import { VmDebuggerView } from './components/inspector/VmDebuggerView';
@@ -43,28 +43,6 @@ const THEME_KEY = 'astra_compile_theme_v1';
 type StudioMode = 'home' | 'ide' | 'automata' | 'parsing' | 'cousins';
 type InspectorTab = 'lexer' | 'ast' | 'symbols' | 'ir' | 'codegen' | 'vm';
 type ThemeMode = 'aurora' | 'daylight';
-
-const PHASE_TO_TAB: Record<CompilerPhaseId, InspectorTab> = {
-  preprocessor: 'lexer',
-  lexer: 'lexer',
-  parser: 'ast',
-  semantic: 'symbols',
-  icg: 'ir',
-  optimizer: 'ir',
-  codegen: 'codegen',
-  vm: 'vm',
-};
-
-const SHORT_PHASE_LABELS: Record<CompilerPhaseId, string> = {
-  preprocessor: 'Preprocess',
-  lexer: 'Lexer',
-  parser: 'Parser',
-  semantic: 'Semantic',
-  icg: 'ICG',
-  optimizer: 'Optimize',
-  codegen: 'Codegen',
-  vm: 'VM',
-};
 
 export function App() {
   const [files, setFiles] = useState<ExampleFile[]>(() => {
@@ -98,7 +76,6 @@ export function App() {
   const [showSyllabus, setShowSyllabus] = useState(false);
   const [showPalette, setShowPalette] = useState(false);
   const [consoleCollapsed, setConsoleCollapsed] = useState(false);
-  const [sweepKey, setSweepKey] = useState(1);
 
   const editorRef = useRef<CodeEditorHandle>(null);
 
@@ -151,7 +128,6 @@ export function App() {
 
   const handleRun = useCallback(
     (overrideInputs?: string[], overrideCode?: string) => {
-      setSweepKey((k) => k + 1);
       setConsoleCollapsed(false);
       const sourceToRun = overrideCode ?? activeFile.code;
       const fresh = compileProgram(sourceToRun);
@@ -204,7 +180,6 @@ export function App() {
   const handleSelectExample = (id: string) => {
     setActiveFileId(id);
     setInputQueue([]);
-    setSweepKey((k) => k + 1);
     const target = files.find((f) => f.id === id);
     if (target) {
       const fresh = compileProgram(target.code);
@@ -330,49 +305,6 @@ export function App() {
         </div>
       </header>
 
-      {/* Animated Compilation Pipeline Strip */}
-      {mode === 'ide' && (
-        <div className="pipeline-bar" key={sweepKey}>
-          {compilation.timings.map((t, idx) => {
-            const targetTab = PHASE_TO_TAB[t.phase];
-            return (
-              <React.Fragment key={t.phase}>
-                <button
-                  className={`pipeline-step sweep ${inspectorTab === targetTab ? 'active' : ''}`}
-                  style={{ '--step-i': idx } as React.CSSProperties}
-                  onClick={() => setInspectorTab(targetTab)}
-                  title={`${t.label} (${t.durationMs.toFixed(1)} ms)`}
-                >
-                  <span
-                    className={`pipeline-dot ${
-                      t.status === 'ok' ? 'dot-ok' : t.status === 'error' ? 'dot-error' : 'dot-skipped'
-                    }`}
-                  />
-                  <span>{SHORT_PHASE_LABELS[t.phase]}</span>
-                </button>
-                {idx < compilation.timings.length - 1 && (
-                  <ChevronRight size={11} className="pipeline-arrow" />
-                )}
-              </React.Fragment>
-            );
-          })}
-          <ChevronRight size={11} className="pipeline-arrow" />
-          <button
-            className={`pipeline-step sweep ${inspectorTab === 'vm' ? 'active' : ''}`}
-            style={{ '--step-i': compilation.timings.length } as React.CSSProperties}
-            onClick={() => setInspectorTab('vm')}
-          >
-            <span
-              className={`pipeline-dot ${
-                vmResult && !vmResult.error ? 'dot-ok' : vmResult?.error ? 'dot-error' : 'dot-skipped'
-              }`}
-            />
-            <span>VM Stack</span>
-            {vmResult && <span className="pipeline-time">{vmResult.cycles}c</span>}
-          </button>
-        </div>
-      )}
-
       {/* Active Mode View */}
       {mode === 'home' && (
         <LandingPage
@@ -382,100 +314,118 @@ export function App() {
         />
       )}
 
-      {mode === 'ide' && (
-        <main className="zen-ide-shell">
-          <div className="zen-panes">
-            <section className="center-column">
-              <EditorFileTabs
-                files={files}
-                activeId={activeFile.id}
-                activeCode={activeFile.code}
-                onSelect={handleSelectExample}
-                onCreate={handleCreateFile}
-                onDelete={handleDeleteFile}
-                onImport={handleImportFile}
-              />
-              <div className="editor-container" style={{ flex: 1 }}>
-                <CodeEditor
-                  ref={editorRef}
-                  value={activeFile.code}
-                  onChange={handleCodeChange}
-                  diagnostics={compilation.diagnostics}
-                  theme={theme}
-                  onRun={() => handleRun()}
+      {mode === 'ide' && (() => {
+        const phaseStatus = (phase: string) =>
+          compilation.timings.find((t) => t.phase === phase)?.status ?? 'skipped';
+        const dotClass = (st: string) =>
+          st === 'ok' ? 'dot-ok' : st === 'error' ? 'dot-error' : 'dot-skipped';
+
+        return (
+          <main className="zen-ide-shell">
+            <div className="zen-panes">
+              <section className="center-column">
+                <EditorFileTabs
+                  files={files}
+                  activeId={activeFile.id}
+                  activeCode={activeFile.code}
+                  onSelect={handleSelectExample}
+                  onCreate={handleCreateFile}
+                  onDelete={handleDeleteFile}
+                  onImport={handleImportFile}
                 />
-              </div>
-            </section>
+                <div className="editor-container" style={{ flex: 1 }}>
+                  <CodeEditor
+                    ref={editorRef}
+                    value={activeFile.code}
+                    onChange={handleCodeChange}
+                    diagnostics={compilation.diagnostics}
+                    theme={theme}
+                    onRun={() => handleRun()}
+                  />
+                </div>
+              </section>
 
-            <section className="inspector-column">
-              <div className="tabs-bar">
-                <button
-                  className={`tab-btn ${inspectorTab === 'lexer' ? 'active' : ''}`}
-                  onClick={() => setInspectorTab('lexer')}
-                >
-                  <Sparkles size={12} />
-                  Lexer
-                </button>
-                <button
-                  className={`tab-btn ${inspectorTab === 'ast' ? 'active' : ''}`}
-                  onClick={() => setInspectorTab('ast')}
-                >
-                  <GitBranch size={12} />
-                  AST
-                </button>
-                <button
-                  className={`tab-btn ${inspectorTab === 'symbols' ? 'active' : ''}`}
-                  onClick={() => setInspectorTab('symbols')}
-                >
-                  <Table2 size={12} />
-                  Symbols
-                </button>
-                <button
-                  className={`tab-btn ${inspectorTab === 'ir' ? 'active' : ''}`}
-                  onClick={() => setInspectorTab('ir')}
-                >
-                  <Layers size={12} />
-                  IR &amp; CFG
-                </button>
-                <button
-                  className={`tab-btn ${inspectorTab === 'codegen' ? 'active' : ''}`}
-                  onClick={() => setInspectorTab('codegen')}
-                >
-                  <Cpu size={12} />
-                  Codegen
-                </button>
-                <button
-                  className={`tab-btn ${inspectorTab === 'vm' ? 'active' : ''}`}
-                  onClick={() => setInspectorTab('vm')}
-                >
-                  <Activity size={12} />
-                  Debugger
-                </button>
-              </div>
+              <section className="inspector-column">
+                <div className="tabs-bar">
+                  <button
+                    className={`tab-btn ${inspectorTab === 'lexer' ? 'active' : ''}`}
+                    onClick={() => setInspectorTab('lexer')}
+                  >
+                    <span className={`pipeline-dot ${dotClass(phaseStatus('lexer'))}`} />
+                    <Sparkles size={12} />
+                    1. Lexer
+                  </button>
+                  <button
+                    className={`tab-btn ${inspectorTab === 'ast' ? 'active' : ''}`}
+                    onClick={() => setInspectorTab('ast')}
+                  >
+                    <span className={`pipeline-dot ${dotClass(phaseStatus('parser'))}`} />
+                    <GitBranch size={12} />
+                    2. AST
+                  </button>
+                  <button
+                    className={`tab-btn ${inspectorTab === 'symbols' ? 'active' : ''}`}
+                    onClick={() => setInspectorTab('symbols')}
+                  >
+                    <span className={`pipeline-dot ${dotClass(phaseStatus('semantic'))}`} />
+                    <Table2 size={12} />
+                    3. Symbols
+                  </button>
+                  <button
+                    className={`tab-btn ${inspectorTab === 'ir' ? 'active' : ''}`}
+                    onClick={() => setInspectorTab('ir')}
+                  >
+                    <span className={`pipeline-dot ${dotClass(phaseStatus('optimizer'))}`} />
+                    <Layers size={12} />
+                    4. IR &amp; CFG
+                  </button>
+                  <button
+                    className={`tab-btn ${inspectorTab === 'codegen' ? 'active' : ''}`}
+                    onClick={() => setInspectorTab('codegen')}
+                  >
+                    <span className={`pipeline-dot ${dotClass(phaseStatus('codegen'))}`} />
+                    <Cpu size={12} />
+                    5. Codegen
+                  </button>
+                  <button
+                    className={`tab-btn ${inspectorTab === 'vm' ? 'active' : ''}`}
+                    onClick={() => setInspectorTab('vm')}
+                  >
+                    <span
+                      className={`pipeline-dot ${
+                        vmResult && !vmResult.error ? 'dot-ok' : vmResult?.error ? 'dot-error' : 'dot-skipped'
+                      }`}
+                    />
+                    <Activity size={12} />
+                    6. Debugger
+                  </button>
+                </div>
 
-              <div className="inspector-body" key={inspectorTab}>
-                {inspectorTab === 'lexer' && <PreprocessorLexerView result={compilation} />}
-                {inspectorTab === 'ast' && <AstSvgViewer result={compilation} />}
-                {inspectorTab === 'symbols' && <SymbolTableView result={compilation} />}
-                {inspectorTab === 'ir' && <IrOptimizerView result={compilation} />}
-                {inspectorTab === 'codegen' && <TargetRegAllocView result={compilation} />}
-                {inspectorTab === 'vm' && <VmDebuggerView vmResult={vmResult} />}
-              </div>
-            </section>
-          </div>
+                <div className="inspector-body" key={inspectorTab}>
+                  <StageCoachBar activeTab={inspectorTab} onSelectTab={setInspectorTab} />
+                  {inspectorTab === 'lexer' && <PreprocessorLexerView result={compilation} />}
+                  {inspectorTab === 'ast' && <AstSvgViewer result={compilation} />}
+                  {inspectorTab === 'symbols' && <SymbolTableView result={compilation} />}
+                  {inspectorTab === 'ir' && <IrOptimizerView result={compilation} />}
+                  {inspectorTab === 'codegen' && <TargetRegAllocView result={compilation} />}
+                  {inspectorTab === 'vm' && <VmDebuggerView vmResult={vmResult} />}
+                </div>
+              </section>
+            </div>
 
-          <ConsolePanel
-            diagnostics={compilation.diagnostics}
-            vmResult={vmResult}
-            totalCompileMs={totalCompileMs}
-            collapsed={consoleCollapsed}
-            onToggleCollapse={() => setConsoleCollapsed((c) => !c)}
-            onJumpToLine={(line, col) => editorRef.current?.jumpTo(line, col)}
-            onSubmitInput={handleSubmitInput}
-            onClear={() => setVmResult(null)}
-          />
-        </main>
-      )}
+            <ConsolePanel
+              diagnostics={compilation.diagnostics}
+              vmResult={vmResult}
+              totalCompileMs={totalCompileMs}
+              collapsed={consoleCollapsed}
+              onToggleCollapse={() => setConsoleCollapsed((c) => !c)}
+              onJumpToLine={(line, col) => editorRef.current?.jumpTo(line, col)}
+              onSubmitInput={handleSubmitInput}
+              onClear={() => setVmResult(null)}
+            />
+          </main>
+        );
+      })()}
 
       {mode === 'automata' && <AutomataLabView />}
       {mode === 'parsing' && <ParsingLabView />}

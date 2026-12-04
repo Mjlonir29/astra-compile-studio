@@ -55,9 +55,9 @@ export const ConsolePanel: React.FC<ConsolePanelProps> = ({
           Output &amp; Diagnostics
           <span className="badge badge-cyan">{totalCompileMs.toFixed(1)} ms</span>
           {errorCount > 0 ? (
-            <span className="badge badge-rose">{errorCount} Error(s)</span>
+            <span className="badge badge-rose">FOUL • {errorCount} Error(s)</span>
           ) : (
-            <span className="badge badge-emerald">Build OK</span>
+            <span className="badge badge-emerald">GOAL • Build OK</span>
           )}
           {vmResult && (
             <span className="badge badge-amber">{vmResult.cycles} Cycles</span>
@@ -85,7 +85,7 @@ export const ConsolePanel: React.FC<ConsolePanelProps> = ({
           {diagnostics.length === 0 ? (
             <div className="console-line" style={{ color: 'var(--accent-emerald)' }}>
               <CheckCircle2 size={14} style={{ marginTop: 2, flexShrink: 0 }} />
-              <span>Build succeeded with 0 errors.</span>
+              <span>Clean sheet! Compiled with 0 errors. Step through Stages 1–6 on the right to inspect every phase.</span>
             </div>
           ) : (
             diagnostics.map((d, idx) => (

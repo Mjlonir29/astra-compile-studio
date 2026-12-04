@@ -145,6 +145,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 Study Playbook &amp; Viva
               </button>
             </div>
+
+            <div className="quick-steps-strip">
+              <span className="quick-step-pill">
+                <strong style={{ color: 'var(--accent-cyan)' }}>1.</strong> Pick or write MiniC
+              </span>
+              <ArrowRight size={12} color="var(--text-muted)" />
+              <span className="quick-step-pill">
+                <strong style={{ color: 'var(--accent-indigo)' }}>2.</strong> Click Kick Off
+              </span>
+              <ArrowRight size={12} color="var(--text-muted)" />
+              <span className="quick-step-pill">
+                <strong style={{ color: 'var(--accent-amber)' }}>3.</strong> Step Stages 1–6
+              </span>
+            </div>
           </div>
 
           {/* Right: Dual-Sport Tactical Chalkboard & Live Scoreboard */}
