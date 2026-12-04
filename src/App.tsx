@@ -1,18 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
   Binary,
   Cpu,
   GitBranch,
   GraduationCap,
   Home,
-  Layers,
   Moon,
   Play,
   Search,
-  Sparkles,
   Sun,
-  Table2,
   TerminalSquare,
   Workflow,
 } from 'lucide-react';
@@ -352,7 +348,6 @@ export function App() {
                     onClick={() => setInspectorTab('lexer')}
                   >
                     <span className={`pipeline-dot ${dotClass(phaseStatus('lexer'))}`} />
-                    <Sparkles size={12} />
                     1. Lexer
                   </button>
                   <button
@@ -360,7 +355,6 @@ export function App() {
                     onClick={() => setInspectorTab('ast')}
                   >
                     <span className={`pipeline-dot ${dotClass(phaseStatus('parser'))}`} />
-                    <GitBranch size={12} />
                     2. AST
                   </button>
                   <button
@@ -368,7 +362,6 @@ export function App() {
                     onClick={() => setInspectorTab('symbols')}
                   >
                     <span className={`pipeline-dot ${dotClass(phaseStatus('semantic'))}`} />
-                    <Table2 size={12} />
                     3. Symbols
                   </button>
                   <button
@@ -376,7 +369,6 @@ export function App() {
                     onClick={() => setInspectorTab('ir')}
                   >
                     <span className={`pipeline-dot ${dotClass(phaseStatus('optimizer'))}`} />
-                    <Layers size={12} />
                     4. IR &amp; CFG
                   </button>
                   <button
@@ -384,7 +376,6 @@ export function App() {
                     onClick={() => setInspectorTab('codegen')}
                   >
                     <span className={`pipeline-dot ${dotClass(phaseStatus('codegen'))}`} />
-                    <Cpu size={12} />
                     5. Codegen
                   </button>
                   <button
@@ -396,7 +387,6 @@ export function App() {
                         vmResult && !vmResult.error ? 'dot-ok' : vmResult?.error ? 'dot-error' : 'dot-skipped'
                       }`}
                     />
-                    <Activity size={12} />
                     6. Debugger
                   </button>
                 </div>
