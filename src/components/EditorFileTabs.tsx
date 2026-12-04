@@ -97,8 +97,8 @@ export const EditorFileTabs: React.FC<EditorFileTabsProps> = ({
           );
         })}
 
-        {creating ? (
-          <form onSubmit={handleCreate} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, paddingLeft: 4 }}>
+        {creating && (
+          <form onSubmit={handleCreate} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, paddingLeft: 6 }}>
             <input
               className="text-input"
               placeholder="demo.mc"
@@ -119,15 +119,6 @@ export const EditorFileTabs: React.FC<EditorFileTabsProps> = ({
               <X size={11} />
             </button>
           </form>
-        ) : (
-          <button
-            className="btn btn-ghost btn-sm"
-            title="New .mc File"
-            onClick={() => setCreating(true)}
-            style={{ padding: '3px 6px', flexShrink: 0 }}
-          >
-            <FilePlus2 size={13} />
-          </button>
         )}
       </div>
 
@@ -138,6 +129,14 @@ export const EditorFileTabs: React.FC<EditorFileTabsProps> = ({
         >
           {stats.lines}L • {stats.words}W • {stats.chars}C
         </span>
+        <button
+          className="btn btn-ghost btn-sm"
+          title="New .mc File"
+          onClick={() => setCreating((v) => !v)}
+          style={{ padding: '3px 6px' }}
+        >
+          <FilePlus2 size={13} />
+        </button>
         <button
           className="btn btn-ghost btn-sm"
           title="Upload .mc File"

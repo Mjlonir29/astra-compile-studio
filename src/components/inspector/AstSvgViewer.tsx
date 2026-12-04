@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AstNode, CompilationResult } from '../../compiler/types';
 
 interface Props {
@@ -153,12 +153,21 @@ export const AstSvgViewer: React.FC<Props> = ({ result }) => {
   const [zoom, setZoom] = useState(0.95);
   const [selected, setSelected] = useState<TreeNodeData | null>(null);
   const [showBnf, setShowBnf] = useState(false);
+  const canvasRef = useRef<HTMLDivElement>(null);
 
   const layout = useMemo(() => {
     if (!result.parser.ast) return null;
     const tree = astToTree(result.parser.ast);
     return layoutTree(tree);
   }, [result.parser.ast]);
+
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el || !layout || layout.nodes.length === 0) return;
+    const rootNode = layout.nodes[layout.nodes.length - 1];
+    const targetX = rootNode.x * zoom - el.clientWidth / 2;
+    el.scrollLeft = Math.max(0, targetX);
+  }, [layout, zoom]);
 
   return (
     <div>
@@ -218,7 +227,7 @@ export const AstSvgViewer: React.FC<Props> = ({ result }) => {
         )}
 
         {layout ? (
-          <div className="svg-canvas-box" style={{ height: 420 }}>
+          <div ref={canvasRef} className="svg-canvas-box" style={{ height: 420 }}>
             <svg
               width={layout.width * zoom}
               height={layout.height * zoom}

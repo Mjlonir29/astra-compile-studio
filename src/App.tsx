@@ -37,7 +37,7 @@ import { CousinsWorkbenchView } from './components/labs/CousinsWorkbenchView';
 import { ParsingLabView } from './components/labs/ParsingLabView';
 import { SyllabusMapModal } from './components/SyllabusMapModal';
 
-const STORAGE_KEY = 'astra_compile_ide_files_v1';
+const STORAGE_KEY = 'astra_compile_ide_files_v2';
 const THEME_KEY = 'astra_compile_theme_v1';
 
 type StudioMode = 'home' | 'ide' | 'automata' | 'parsing' | 'cousins';
