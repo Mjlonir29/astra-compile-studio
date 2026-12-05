@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight, Compass, FileDown } from 'lucide-react';
 
 export type InspectorTabId = 'lexer' | 'ast' | 'symbols' | 'ir' | 'codegen' | 'vm';
 
@@ -19,7 +19,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
     sportTag: 'Scouting',
     summary: 'Expands #define macros, strips comments, and breaks your code into DFA-verified tokens.',
     nextTab: 'ast',
-    nextLabel: 'Next: 2. AST Tree',
+    nextLabel: 'Next: 2. AST',
   },
   ast: {
     step: 2,
@@ -27,7 +27,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
     sportTag: 'Formation',
     summary: 'Checks grammar rules and draws the Abstract Syntax Tree of your program.',
     nextTab: 'symbols',
-    nextLabel: 'Next: 3. Symbol Table',
+    nextLabel: 'Next: 3. Symbols',
   },
   symbols: {
     step: 3,
@@ -35,7 +35,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
     sportTag: 'Referee Check',
     summary: 'Validates variable types & scopes and tracks every symbol in memory.',
     nextTab: 'ir',
-    nextLabel: 'Next: 4. IR & Optimizer',
+    nextLabel: 'Next: 4. IR & CFG',
   },
   ir: {
     step: 4,
@@ -43,7 +43,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
     sportTag: 'Tactics Board',
     summary: 'Generates Three-Address Code, optimizes redundant math, and maps the Control-Flow Graph.',
     nextTab: 'codegen',
-    nextLabel: 'Next: 5. Target Codegen',
+    nextLabel: 'Next: 5. Codegen',
   },
   codegen: {
     step: 5,
@@ -51,7 +51,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
     sportTag: 'Starting Lineup',
     summary: 'Assigns CPU registers (R0–R7) via Graph Coloring and emits Target Assembly.',
     nextTab: 'vm',
-    nextLabel: 'Next: 6. Match Replay',
+    nextLabel: 'Next: 6. Debugger',
   },
   vm: {
     step: 6,
@@ -66,23 +66,28 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
 interface StageCoachBarProps {
   activeTab: InspectorTabId;
   onSelectTab: (tab: InspectorTabId) => void;
+  onExportReport?: () => void;
 }
 
-export const StageCoachBar: React.FC<StageCoachBarProps> = ({ activeTab, onSelectTab }) => {
+export const StageCoachBar: React.FC<StageCoachBarProps> = ({
+  activeTab,
+  onSelectTab,
+  onExportReport,
+}) => {
   const meta = STAGE_META[activeTab];
 
   return (
     <div className="coach-bar">
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, minWidth: 0 }}>
         <div className="coach-icon">
-          <Compass size={15} />
+          <Compass size={14} />
         </div>
         <div style={{ minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap', marginBottom: 2 }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 13.5, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+            <span style={{ fontWeight: 600, fontSize: 12.5, color: 'var(--text-primary)' }}>
               Stage {meta.step}: {meta.title}
             </span>
-            <span className="varsity-tag badge-cyan" style={{ fontSize: 9.5, padding: '1px 7px' }}>
+            <span className="badge badge-cyan" style={{ fontSize: 10 }}>
               {meta.sportTag}
             </span>
           </div>
@@ -92,16 +97,27 @@ export const StageCoachBar: React.FC<StageCoachBarProps> = ({ activeTab, onSelec
         </div>
       </div>
 
-      {meta.nextTab && (
-        <button
-          className="btn btn-sm btn-emerald"
-          onClick={() => onSelectTab(meta.nextTab!)}
-          style={{ flexShrink: 0 }}
-        >
-          {meta.nextLabel}
-          <ArrowRight size={12} />
-        </button>
-      )}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+        {onExportReport && (
+          <button
+            className="btn btn-sm"
+            onClick={onExportReport}
+            title="Download full compilation report (.md) for lab submission"
+          >
+            <FileDown size={12} />
+            Report
+          </button>
+        )}
+        {meta.nextTab && (
+          <button
+            className="btn btn-sm btn-emerald"
+            onClick={() => onSelectTab(meta.nextTab!)}
+          >
+            {meta.nextLabel}
+            <ArrowRight size={12} />
+          </button>
+        )}
+      </div>
     </div>
   );
 };

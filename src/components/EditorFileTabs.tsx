@@ -1,11 +1,15 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Download, FileCode2, FilePlus2, Upload, X } from 'lucide-react';
+import { Download, FileCode2, FilePlus2, RotateCcw, Upload, X } from 'lucide-react';
 import { ExampleFile } from '../compiler/examples';
 
 interface EditorFileTabsProps {
   files: ExampleFile[];
   activeId: string;
   activeCode: string;
+  fontSize: number;
+  canReset: boolean;
+  onChangeFontSize: (delta: number) => void;
+  onResetFile: () => void;
   onSelect: (id: string) => void;
   onCreate: (name: string) => void;
   onDelete: (id: string) => void;
@@ -16,6 +20,10 @@ export const EditorFileTabs: React.FC<EditorFileTabsProps> = ({
   files,
   activeId,
   activeCode,
+  fontSize,
+  canReset,
+  onChangeFontSize,
+  onResetFile,
   onSelect,
   onCreate,
   onDelete,
@@ -127,8 +135,36 @@ export const EditorFileTabs: React.FC<EditorFileTabsProps> = ({
           style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}
           title="Text Editor Metrics (Lab Module III)"
         >
-          {stats.lines}L • {stats.words}W • {stats.chars}C
+          {stats.lines}L · {stats.words}W
         </span>
+        <button
+          className="btn btn-ghost btn-sm"
+          title="Decrease Editor Font Size"
+          onClick={() => onChangeFontSize(-1)}
+          disabled={fontSize <= 11}
+          style={{ padding: '2px 5px', fontFamily: 'var(--font-mono)', fontSize: 10.5 }}
+        >
+          A-
+        </button>
+        <button
+          className="btn btn-ghost btn-sm"
+          title="Increase Editor Font Size"
+          onClick={() => onChangeFontSize(1)}
+          disabled={fontSize >= 18}
+          style={{ padding: '2px 5px', fontFamily: 'var(--font-mono)', fontSize: 10.5 }}
+        >
+          A+
+        </button>
+        {canReset && (
+          <button
+            className="btn btn-ghost btn-sm"
+            title="Reset Example to Original Code"
+            onClick={onResetFile}
+            style={{ padding: '3px 5px' }}
+          >
+            <RotateCcw size={11.5} />
+          </button>
+        )}
         <button
           className="btn btn-ghost btn-sm"
           title="New .mc File"

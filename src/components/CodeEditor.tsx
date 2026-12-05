@@ -17,6 +17,7 @@ interface CodeEditorProps {
   onChange: (val: string) => void;
   diagnostics: CompilerDiagnostic[];
   theme?: 'aurora' | 'daylight';
+  fontSize?: number;
   onRun?: () => void;
 }
 
@@ -94,7 +95,7 @@ const lightTheme = EditorView.theme(
 );
 
 export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
-  ({ value, onChange, diagnostics, theme = 'aurora', onRun }, ref) => {
+  ({ value, onChange, diagnostics, theme = 'aurora', fontSize = 13, onRun }, ref) => {
     const hostRef = useRef<HTMLDivElement>(null);
     const viewRef = useRef<EditorView | null>(null);
     const onChangeRef = useRef(onChange);
@@ -104,6 +105,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
 
     const runCompartment = useRef(new Compartment()).current;
     const themeCompartment = useRef(new Compartment()).current;
+    const fontCompartment = useRef(new Compartment()).current;
 
     useEffect(() => {
       if (!hostRef.current) return;
@@ -118,6 +120,12 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
           highlightSelectionMatches(),
           lintGutter(),
           miniCLanguage,
+          fontCompartment.of(
+            EditorView.theme({
+              '.cm-content': { fontSize: `${fontSize}px` },
+              '.cm-gutters': { fontSize: `${Math.max(11, fontSize - 1)}px` },
+            })
+          ),
           themeCompartment.of(
             theme === 'daylight'
               ? [lightTheme, syntaxHighlighting(lightHighlight)]
@@ -165,6 +173,19 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
         ),
       });
     }, [theme, themeCompartment]);
+
+    useEffect(() => {
+      const view = viewRef.current;
+      if (!view) return;
+      view.dispatch({
+        effects: fontCompartment.reconfigure(
+          EditorView.theme({
+            '.cm-content': { fontSize: `${fontSize}px` },
+            '.cm-gutters': { fontSize: `${Math.max(11, fontSize - 1)}px` },
+          })
+        ),
+      });
+    }, [fontSize, fontCompartment]);
 
     useEffect(() => {
       const view = viewRef.current;

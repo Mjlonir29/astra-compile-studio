@@ -83,32 +83,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* Top Broadcast Matchday Strip */}
         <div className="scoreboard-strip">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span
-              className="varsity-tag"
-              style={{
-                background: 'rgba(239, 68, 68, 0.2)',
-                color: 'var(--accent-indigo)',
-                border: '1px solid rgba(239, 68, 68, 0.38)',
-              }}
-            >
+            <span className="badge badge-indigo" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               <span className="live-dot" />
-              VARSITY MATCHDAY
+              LIVE
             </span>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, letterSpacing: '0.03em' }}>
-              STUDY × SPORTS COMPILER ARENA • BTS50114 &amp; BTS59118
+            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em' }}>
+              Study × Sports Compiler Arena · BTS50114 &amp; BTS59118
             </span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-mono)', fontSize: 11 }}>
-            <span style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>
-              SQUAD: {liveRun.okCount}/7 STAGES OK
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-secondary)' }}>
+            <span>
+              Stages <strong style={{ color: 'var(--accent-cyan)' }}>{liveRun.okCount}/7</strong>
             </span>
-            <span style={{ color: 'var(--text-muted)' }}>|</span>
-            <span style={{ color: 'var(--accent-indigo)', fontWeight: 700 }}>
-              RUNS: {liveRun.compiled.lexer.tokens.length} TOKENS
+            <span>·</span>
+            <span>
+              Tokens <strong style={{ color: 'var(--text-primary)' }}>{liveRun.compiled.lexer.tokens.length}</strong>
             </span>
-            <span style={{ color: 'var(--text-muted)' }}>|</span>
-            <span style={{ color: 'var(--accent-amber)', fontWeight: 700 }}>
-              STRIKE: {liveRun.totalMs.toFixed(1)} ms
+            <span>·</span>
+            <span>
+              Strike <strong style={{ color: 'var(--accent-amber)' }}>{liveRun.totalMs.toFixed(1)} ms</strong>
             </span>
           </div>
         </div>
@@ -117,13 +110,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section className="hero-banner">
           <div>
             <div className="hero-eyebrow">
-              <GraduationCap size={14} />
-              Brainware University • B.Tech CSE (Sem V) • Varsity Edition
+              <GraduationCap size={14} color="var(--accent-cyan)" />
+              Brainware University · B.Tech CSE (Sem V) · Varsity Edition
             </div>
 
             <h1 className="hero-title">
-              Study Playbook ×{' '}
-              <span className="brand-gradient">Championship Compiler Arena</span>
+              <span className="hero-accent-green">Study Playbook</span> ×{' '}
+              <span className="hero-accent-red">Compiler Arena</span>
             </h1>
 
             <p className="hero-subtitle" style={{ marginBottom: 18 }}>
@@ -164,10 +157,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* Right: Dual-Sport Tactical Chalkboard & Live Scoreboard */}
           <div className="tactical-pitch-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 13, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--accent-cyan)' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 11, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
                 Tactical Pitch Telemetry
               </span>
-              <span className={`varsity-tag ${liveRun.compiled.success ? 'badge-cyan' : 'badge-indigo'}`}>
+              <span className={`badge ${liveRun.compiled.success ? 'badge-cyan' : 'badge-indigo'}`}>
                 {liveRun.compiled.success ? 'CLEAN SHEET ✓' : 'FOUL / ERROR ✕'}
               </span>
             </div>
@@ -316,14 +309,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
-                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                  <span className={`badge ${liveRun.compiled.success ? 'badge-cyan' : 'badge-indigo'}`}>
-                    {liveRun.compiled.success ? 'Compiled OK' : 'Errors Found'}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-secondary)' }}>
+                  <span style={{ color: liveRun.compiled.success ? 'var(--accent-cyan)' : 'var(--accent-indigo)', fontWeight: 700 }}>
+                    {liveRun.compiled.success ? '● Compiled OK' : '● Errors Found'}
                   </span>
-                  <span className="badge badge-emerald">{liveRun.compiled.lexer.tokens.length} Tokens</span>
-                  <span className="badge badge-amber">
-                    {liveRun.compiled.optimizer.optimizedInstructions.length} TAC (-{liveRun.compiled.optimizer.reductionPercent}%)
-                  </span>
+                  <span>·</span>
+                  <span>{liveRun.compiled.lexer.tokens.length} tokens</span>
+                  <span>·</span>
+                  <span>{liveRun.compiled.optimizer.optimizedInstructions.length} TAC (-{liveRun.compiled.optimizer.reductionPercent}%)</span>
                 </div>
                 <button
                   className="btn btn-sm btn-emerald"
