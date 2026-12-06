@@ -36,7 +36,7 @@ export const PreprocessorLexerView: React.FC<Props> = ({ result }) => {
       {/* Preprocessor Section */}
       <div className="card">
         <div className="card-title">
-          <span>Preprocessor (Module I — Compiler Cousin)</span>
+          <span>Macro Preprocessor</span>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             <span className="badge badge-cyan">{result.preprocessor.macros.length} Macros</span>
             <span className="badge badge-emerald">{result.preprocessor.expansions.length} Expansions</span>
@@ -81,7 +81,7 @@ export const PreprocessorLexerView: React.FC<Props> = ({ result }) => {
       {/* Lexical Analyzer Section */}
       <div className="card">
         <div className="card-title">
-          <span>Lexical Analyzer / DFA Scanner (Module II & Lab M4)</span>
+          <span>Lexical Analyzer / DFA Scanner</span>
           <div style={{ display: 'flex', gap: 6 }}>
             <span className="badge badge-indigo">{result.lexer.tokens.length} Tokens</span>
             <span className="badge badge-amber">{result.lexer.commentsRemoved} Comments Stripped</span>

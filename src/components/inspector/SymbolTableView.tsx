@@ -54,7 +54,7 @@ export const SymbolTableView: React.FC<Props> = ({ result }) => {
     <div>
       <div className="card">
         <div className="card-title">
-          <span>Scoped Symbol Table (Theory M4 & Lab M1 CRUD)</span>
+          <span>Scoped Symbol Table (Interactive CRUD)</span>
           <span className="badge badge-cyan">{combined.length} Symbols</span>
         </div>
 
@@ -130,7 +130,7 @@ export const SymbolTableView: React.FC<Props> = ({ result }) => {
                     <button
                       className="btn btn-sm"
                       onClick={() => handleModifyType(s)}
-                      title="Cycle type attribute (Lab M1 Modify)"
+                      title="Cycle type attribute"
                     >
                       Cycle Type
                     </button>
@@ -145,7 +145,7 @@ export const SymbolTableView: React.FC<Props> = ({ result }) => {
       {/* SDD Evaluation Log */}
       <div className="card">
         <div className="card-title">
-          <span>Syntax-Directed Definition (SDD) Attribute Flow (Module IV)</span>
+          <span>Syntax-Directed Definition (SDD) Attribute Flow</span>
           <span className="badge badge-emerald">{result.semantic.sddLog.length} Evaluations</span>
         </div>
         <div style={{ maxHeight: 220, overflow: 'auto', border: '1px solid var(--border-subtle)', borderRadius: 8 }}>

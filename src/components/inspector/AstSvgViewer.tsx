@@ -173,7 +173,7 @@ export const AstSvgViewer: React.FC<Props> = ({ result }) => {
     <div>
       <div className="card">
         <div className="card-title">
-          <span>Syntax Analysis & Abstract Syntax Tree (Module III & Lab M5)</span>
+          <span>Syntax Analysis &amp; Abstract Syntax Tree</span>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <label style={{ fontSize: 11, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 6 }}>
               Zoom

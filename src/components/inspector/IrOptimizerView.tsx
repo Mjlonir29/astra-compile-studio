@@ -35,7 +35,7 @@ export const IrOptimizerView: React.FC<Props> = ({ result }) => {
     <div>
       <div className="card">
         <div className="card-title">
-          <span>Intermediate Code & Optimization (Module IV)</span>
+          <span>Intermediate Code &amp; Multi-Pass Optimization</span>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             <span className="badge badge-indigo">
               {result.icg.instructions.length} → {result.optimizer.optimizedInstructions.length} TAC

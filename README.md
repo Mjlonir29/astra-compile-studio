@@ -1,69 +1,56 @@
-# AstraCompile Studio — Mini IDE with Compiler Integration
+# AstraCompile — Interactive Compiler Workbench & MiniC IDE
 
 <p align="center">
-  <strong>An interactive, browser-based Mini IDE with a complete multi-phase compiler pipeline, Automata &amp; Parsing Labs, and Assembler / Macro / Loader Workbench.</strong>
+  <strong>A browser-native MiniC IDE with an 8-stage compiler pipeline, live AST &amp; Control-Flow Graph visualizers, Regex-to-DFA engine, LL(1)/SLR(1) parser generator, and macro/assembler/loader toolchain.</strong>
 </p>
 
-Built with **React + TypeScript + Vite + CodeMirror 6** for **Compiler Design (`BTS50114`)** and **Compiler Design Lab (`BTS59118`)**.
+Built with **React**, **TypeScript**, **Vite**, and **CodeMirror 6**.
 
 ---
 
-## Key Highlights
+## Highlights
 
-- **100% Client-Side Execution:** No backend or native compiler setup required—compiles, optimizes, visualizes, and executes directly in the browser.
-- **Real Code Editor:** Powered by **CodeMirror 6** with custom `MiniC` syntax highlighting, line numbers, inline diagnostic squiggles, click-to-jump error navigation, multi-file workspace (`localStorage`), `.mc` upload/download, and live editor metrics.
-- **Full 8-Stage Inspectable Pipeline:** Inspect every intermediate artifact of compilation—Macro expansions, Token Stream + DFA paths, interactive SVG AST, Scoped Symbol Table + SDD evaluations, Three-Address Code (TAC), Quadruples, Triples, Control-Flow Graph (CFG), Multi-pass Optimizer diffs, Graph-Coloring Register Allocation, Target Assembly, and Step-by-Step VM Execution with Call Stack Activation Records.
-- **Built-in Syllabus Labs:** Interactive **Regex → NFA → DFA** visualizer, **LL(1) & LR(0)/SLR(1)** parser generator & tracer, and **1/2-Pass Macro Processor, 1/2-Pass Assembler, and Absolute/Relocating/Direct-Linking Loaders**.
+- **100% Client-Side Compiler Engine:** Compiles, optimizes, visualizes, and executes directly in the browser with zero backend dependencies.
+- **Zen 2-Pane IDE Workspace:** Tabbed file bar, resizable split-pane divider, CodeMirror 6 syntax highlighting, inline diagnostic squiggles, adjustable font sizing (`A-` / `A+`), `Ctrl+K` quick-jump command palette, collapsible console, and dark/light themes.
+- **Full 8-Stage Inspectable Pipeline:**
+  1. **Preprocessor:** `#define`, `#undef`, `#ifdef`, `#ifndef`, `#else`, `#endif` with expansion tracking.
+  2. **DFA Lexer:** Strips comments & whitespace, tracks `line:col`, and records DFA state paths.
+  3. **LL(1) Predictive Parser:** Builds an annotated AST from `MiniC` BNF rules with interactive pan/zoom SVG visualization.
+  4. **Semantic Analyzer & Symbol Table:** Scoped symbol table (`insert`, `modify`, `search`, `display`), type/arity checking, and SDD attribute logs.
+  5. **Intermediate Code Generator:** Emits Three-Address Code (TAC), Quadruples, and Triples.
+  6. **Multi-Pass Optimizer & CFG:** Constant folding, constant/copy propagation, algebraic simplification, peephole optimization, dead-code elimination, and SVG Basic Block Control-Flow Graphs.
+  7. **Register Allocation & Codegen:** Live-variable intervals, Graph-Coloring Interference Graph (`R0–R7`), and target assembly output.
+  8. **Stack-Frame Virtual Machine:** Step-by-step execution replay inspecting Activation Records (call stack, parameters, locals, return IP), globals, and interactive `input()` / `print()`.
+- **Standalone Toolchain Suites:**
+  - **Automata Studio:** Regex → Postfix → Thompson ε-NFA → Subset-Constructed DFA with SVG graphs and string simulation.
+  - **Parser Generator:** Arbitrary CFG analyzer computing `FIRST` / `FOLLOW`, `LL(1)` table + trace, `LR(0)` canonical item sets, and `SLR(1)` `ACTION`/`GOTO` shift-reduce traces.
+  - **Assembler & Loaders:** 1-pass/2-pass Macro Processor (`MNT`, `MDT`, `ALA`), 1-pass/2-pass Assembler (`LOCCTR`, `SYMTAB`, `H/T/M/E` object records), and Absolute, Relocating, and Direct-Linking Loaders (`ESTAB` + memory map).
+- **Markdown Report Export:** Export a complete `.md` compilation report (source, symbol table, optimized TAC, assembly) in one click.
 
 ---
 
-## Architecture Overview
+## Architecture Pipeline
 
 ```mermaid
 flowchart LR
-    SRC["MiniC Source Code"] --> PRE["0. Preprocessor (#define / #ifdef)"]
-    PRE --> LEX["1. DFA Lexer (Tokens)"]
-    LEX --> PAR["2. Predictive Parser (AST & BNF)"]
-    PAR --> SEM["3. Semantic & Symbol Table (SDD)"]
-    SEM --> ICG["4. ICG (TAC, Quads, Triples)"]
-    ICG --> OPT["5. CFG & Multi-Pass Optimizer"]
-    OPT --> REG["6. RegAlloc (R0–R7) & Target ASM"]
-    REG --> VM["7. Virtual Machine & Call Stack"]
+    SRC["MiniC Source"] --> PRE["0. Preprocessor"]
+    PRE --> LEX["1. DFA Lexer"]
+    LEX --> PAR["2. Predictive Parser (AST)"]
+    PAR --> SEM["3. Semantic & Symbol Table"]
+    SEM --> ICG["4. ICG (TAC / Quads)"]
+    ICG --> OPT["5. CFG & Optimizer"]
+    OPT --> REG["6. RegAlloc & Target ASM"]
+    REG --> VM["7. Virtual Machine"]
 ```
-
----
-
-## Syllabus Mapping (`BTS50114` & `BTS59118`)
-
-| Course & Module | Syllabus Topic | Implementation in AstraCompile Studio |
-| :--- | :--- | :--- |
-| **Theory M1** | Phases of compilation, Analysis–Synthesis model, Preprocessor | Live 8-stage pipeline bar + `#define`, `#undef`, `#ifdef`/`#else`/`#endif` Preprocessor |
-| **Theory M2 & Lab M3/M4** | Regular expressions, NFA/DFA, Scanner ignoring whitespace & comments | **Automata Lab** (Thompson ε-NFA & Subset DFA SVG + simulation) & DFA-driven Lexer |
-| **Theory M3 & Lab M5** | CFGs, FIRST/FOLLOW, LL(1), LR(0)/SLR(1), BNF, AST generation | **Parsing Lab** (LL(1) & SLR(1) tables + stack trace) & Interactive Pan/Zoom SVG AST |
-| **Theory M4 & Lab M1** | SDD attribute flow, Symbol Table (CRUD), Run-time Activation Records | Scoped Symbol Table (`insert`/`modify`/`search`/`display`), SDD log, VM Call Stack Debugger |
-| **Theory M4** | ICG (TAC/Quadruples/Triples), Control-Flow Graph, Code Optimization | CFG SVG diagram + Constant Folding, Constant/Copy Prop, Algebraic, Peephole & DCE passes |
-| **Theory M5 & Lab M5** | Liveness, Register Allocation, Target Code Generation, Data Abstraction | Liveness intervals, Graph-Coloring Interference Graph (`R0–R7`), Target Assembly, `struct` support |
-| **Lab M1 & M2** | 1/2-Pass Assembler, 1/2-Pass Macro Processor, Abs / Reloc / DLL Loaders | **Assembler & Loaders Workbench** (`MNT`/`MDT`/`ALA`, `LOCCTR`, `SYMTAB`, `H/T/M/E`, `ESTAB`) |
 
 ---
 
 ## The `MiniC` Language
 
-`MiniC` supports a clean C-like syntax built to showcase every compiler phase:
-
-- **Types:** `int`, `float`, `bool`, `string`, `void`, fixed arrays (`int arr[6];`), and `struct` definitions (`struct Point { int x; int y; }`)
+- **Types:** `int`, `float`, `bool`, `string`, `void`, fixed-size arrays (`int arr[6];`), and `struct` declarations (`struct Point { int x; int y; }`)
 - **Preprocessor:** `#define`, `#undef`, `#ifdef`, `#ifndef`, `#else`, `#endif`
 - **Comments:** `// single-line` and `/* multi-line */`
-- **Control Flow:** `if / else`, `while`, `for`, functions with recursion and `return`
-- **I/O:** `print(...)` and interactive `input(...)`
-
-### Built-in Example Presets
-1. `fibonacci.mc` — Recursive Fibonacci, `#define` macros, and Call Stack frames
-2. `quicksort_arrays.mc` — Array sorting with nested loops & Control-Flow Graph
-3. `structs_and_types.mc` — Struct fields, member access, and type checking
-4. `optimizer_showcase.mc` — Constant folding, algebraic identities, `#ifdef`, and DCE
-5. `interactive_input.mc` — Interactive runtime `input()` prompt & `while` loop
-6. `error_diagnostics.mc` — Semantic error detection & click-to-jump diagnostics
+- **Control Flow & Functions:** `if / else`, `while`, `for`, recursive functions, `return`, `print(...)`, `input(...)`
 
 ---
 
@@ -80,22 +67,24 @@ src/
 │   ├── icg.ts              # Three-Address Code, Quadruples & Triples generator
 │   ├── cfgAndOptimizer.ts  # Basic Blocks, CFG builder & multi-pass TAC optimizer
 │   ├── codegen.ts          # Liveness, Graph-Coloring RegAlloc & Target Assembly
-│   ├── vm.ts               # Stack/Activation-Record VM & step snapshot recorder
+│   ├── vm.ts               # Activation-Record VM & step snapshot recorder
 │   ├── pipeline.ts         # Full compilation orchestrator with phase timings
-│   └── examples.ts         # Built-in MiniC example programs
+│   └── examples.ts         # Built-in MiniC presets
 ├── labs/
 │   ├── automata.ts         # Regex -> Postfix -> Thompson NFA -> Subset DFA engine
 │   ├── parsingLab.ts       # CFG -> FIRST/FOLLOW -> LL(1) & LR(0)/SLR(1) engine
 │   └── cousins.ts          # 1/2-Pass Macro Processor, Assembler & Loaders engine
 ├── components/
+│   ├── LandingPage.tsx     # Interactive overview & live compiler sandbox
 │   ├── CodeEditor.tsx      # CodeMirror 6 editor with MiniC highlighting & lints
-│   ├── FileExplorer.tsx    # Workspace file manager & text metrics
-│   ├── ConsolePanel.tsx    # Output console, stdin prompt & clickable diagnostics
-│   ├── SyllabusMapModal.tsx# Direct module-to-feature navigation modal
+│   ├── EditorFileTabs.tsx  # Tabbed file bar, font-size controls & import/export
+│   ├── ConsolePanel.tsx    # Collapsible output console, stdin prompt & diagnostics
+│   ├── CommandPalette.tsx  # Ctrl+K quick-jump command palette
+│   ├── SyllabusMapModal.tsx# System Architecture & quick-launch demos modal
 │   ├── inspector/          # Lexer, SVG AST, Symbol Table, IR/CFG, Codegen, Debugger
-│   └── labs/               # Automata Lab, Parsing Lab & Cousins Workbench UIs
+│   └── labs/               # Automata Studio, Parser Generator & Assembler/Loaders
 └── tests/
-    ├── compiler.test.ts    # Compiler pipeline & VM tests
+    ├── compiler.test.ts    # Compiler pipeline & VM unit tests
     └── labs.test.ts        # Automata, Parsing & Assembler/Loader tests
 ```
 
@@ -103,28 +92,19 @@ src/
 
 ## Getting Started
 
-### Prerequisites
-- **Node.js** `>= 18`
-- **npm** `>= 9`
-
-### Installation & Run
-
 ```bash
-git clone <your-repo-url>
-cd astra-compile-ide
+git clone https://github.com/Mjlonir29/astra-compile-studio.git
+cd astra-compile-studio
 npm install
 npm run dev
 ```
 
 Open `http://localhost:5173` in your browser.
 
-### Build & Tests
+### Build & Test
 
 ```bash
-# Type-check and build production bundle
 npm run build
-
-# Run unit tests (Vitest)
 npm test
 ```
 
@@ -132,4 +112,4 @@ npm test
 
 ## License
 
-Created for academic project submission in **B.Tech CSE — Compiler Design (`BTS50114` / `BTS59118`)**.
+MIT

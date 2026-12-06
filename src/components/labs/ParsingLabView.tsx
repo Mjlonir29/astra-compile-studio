@@ -21,7 +21,7 @@ export const ParsingLabView: React.FC = () => {
     <div className="lab-workbench">
       <div className="card">
         <div className="card-title">
-          <span>Syntax Analysis Lab — LL(1) Predictive & LR(0)/SLR(1) Bottom-Up Parser (Module III & Lab M5)</span>
+          <span>Syntax Analysis Studio — LL(1) Predictive &amp; LR(0)/SLR(1) Bottom-Up Parser</span>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {GRAMMAR_PRESETS.map((p) => (
               <button

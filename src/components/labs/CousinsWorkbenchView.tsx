@@ -59,7 +59,7 @@ export const CousinsWorkbenchView: React.FC = () => {
         </div>
 
         <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
-          BTS59118 Lab Modules I & II — Seamless Macro → Assembler → Loader pipeline
+          Integrated Systems Toolchain — Macro → Assembler → Loader pipeline
         </div>
       </div>
 
@@ -67,7 +67,7 @@ export const CousinsWorkbenchView: React.FC = () => {
       {section === 'macro' && (
         <div className="card">
           <div className="card-title">
-            <span>Macro Processor — 1-Pass & 2-Pass (Lab Module II)</span>
+            <span>Macro Processor — 1-Pass &amp; 2-Pass</span>
             <div style={{ display: 'flex', gap: 6 }}>
               <button
                 className={`btn btn-sm ${macroMode === '2-pass' ? 'btn-primary' : ''}`}
@@ -184,7 +184,7 @@ export const CousinsWorkbenchView: React.FC = () => {
       {section === 'assembler' && (
         <div className="card">
           <div className="card-title">
-            <span>Assembler — 1-Pass & 2-Pass + Symbol Table (Lab Module I)</span>
+            <span>Assembler — 1-Pass &amp; 2-Pass + Symbol Table</span>
             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
               <button
                 className={`btn btn-sm ${asmMode === '2-pass' ? 'btn-primary' : ''}`}
@@ -299,7 +299,7 @@ export const CousinsWorkbenchView: React.FC = () => {
       {section === 'loader' && (
         <div className="card">
           <div className="card-title">
-            <span>Loaders — Absolute, Relocating & Direct-Linking (Lab Module II)</span>
+            <span>Loaders — Absolute, Relocating &amp; Direct-Linking</span>
             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
               <button
                 className={`btn btn-sm ${loaderKind === 'absolute' ? 'btn-primary' : ''}`}

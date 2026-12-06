@@ -196,7 +196,7 @@ export const AutomataLabView: React.FC = () => {
     <div className="lab-workbench">
       <div className="card">
         <div className="card-title">
-          <span>Regex → Thompson NFA → Subset DFA Generator & Simulator (Theory M2 & Lab M3/M4)</span>
+          <span>Regex → Thompson NFA → Subset DFA Generator &amp; Simulator</span>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {AUTOMATA_PRESETS.map((p) => (
               <button

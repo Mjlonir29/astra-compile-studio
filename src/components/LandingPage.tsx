@@ -4,14 +4,13 @@ import {
   Binary,
   BookOpen,
   CheckCircle2,
+  Cpu,
   Flame,
   GitBranch,
-  GraduationCap,
   Layers,
   Play,
   ShieldCheck,
   TerminalSquare,
-  Trophy,
   Workflow,
 } from 'lucide-react';
 import { DEFAULT_EXAMPLES } from '../compiler/examples';
@@ -42,15 +41,15 @@ const LIVE_SNIPPETS = [
   },
 ];
 
-const STARTING_XI = [
-  { num: '01', name: 'Preprocessor', study: '#define & #ifdef', sportRole: 'Warmup', tab: 'lexer' },
-  { num: '02', name: 'DFA Lexer', study: 'Tokens & Comments', sportRole: 'Scout', tab: 'lexer' },
-  { num: '03', name: 'LL(1) Parser', study: 'BNF & SVG AST', sportRole: 'Playmaker', tab: 'ast' },
-  { num: '04', name: 'Semantic', study: 'Symbol Table & SDD', sportRole: 'Referee', tab: 'symbols' },
-  { num: '05', name: 'IR Generator', study: 'TAC, Quads & Triples', sportRole: 'Tactician', tab: 'ir' },
-  { num: '06', name: 'Optimizer', study: 'Folding, DCE & CFG', sportRole: 'Coach', tab: 'ir' },
-  { num: '07', name: 'Codegen', study: 'RegAlloc & ASM', sportRole: 'Striker', tab: 'codegen' },
-  { num: '08', name: 'Virtual Machine', study: 'Call Stack Replay', sportRole: 'Replay', tab: 'vm' },
+const PIPELINE_STAGES = [
+  { num: '01', name: 'Preprocessor', detail: '#define & #ifdef', role: 'Macros', tab: 'lexer' },
+  { num: '02', name: 'DFA Lexer', detail: 'Tokens & Comments', role: 'Scanner', tab: 'lexer' },
+  { num: '03', name: 'LL(1) Parser', detail: 'BNF & SVG AST', role: 'Syntax', tab: 'ast' },
+  { num: '04', name: 'Semantic', detail: 'Symbol Table & SDD', role: 'Type Check', tab: 'symbols' },
+  { num: '05', name: 'IR Generator', detail: 'TAC, Quads & Triples', role: 'Lowering', tab: 'ir' },
+  { num: '06', name: 'Optimizer', detail: 'Folding, DCE & CFG', role: 'Passes', tab: 'ir' },
+  { num: '07', name: 'Codegen', detail: 'RegAlloc & ASM', role: 'Backend', tab: 'codegen' },
+  { num: '08', name: 'Virtual Machine', detail: 'Call Stack Replay', role: 'Runtime', tab: 'vm' },
 ];
 
 export const LandingPage: React.FC<LandingPageProps> = ({
@@ -80,15 +79,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   return (
     <div className="landing-page">
       <div className="landing-inner">
-        {/* Top Broadcast Matchday Strip */}
+        {/* Live Telemetry Bar */}
         <div className="scoreboard-strip">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span className="badge badge-indigo" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               <span className="live-dot" />
-              LIVE
+              ENGINE ONLINE
             </span>
             <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em' }}>
-              Study × Sports Compiler Arena · BTS50114 &amp; BTS59118
+              AstraCompile Interactive Compiler &amp; Toolchain
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-secondary)' }}>
@@ -101,28 +100,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </span>
             <span>·</span>
             <span>
-              Strike <strong style={{ color: 'var(--accent-amber)' }}>{liveRun.totalMs.toFixed(1)} ms</strong>
+              Compile <strong style={{ color: 'var(--accent-amber)' }}>{liveRun.totalMs.toFixed(1)} ms</strong>
             </span>
           </div>
         </div>
 
-        {/* Row 1: Editorial Hero + Tactical Chalkboard Pitch */}
+        {/* Row 1: Editorial Hero + Live Telemetry Visualization */}
         <section className="hero-banner">
           <div>
             <div className="hero-eyebrow">
-              <GraduationCap size={14} color="var(--accent-cyan)" />
-              Brainware University · B.Tech CSE (Sem V) · Varsity Edition
+              <Cpu size={14} color="var(--accent-cyan)" />
+              MiniC Toolchain · Client-Side TypeScript Engine
             </div>
 
             <h1 className="hero-title">
-              <span className="hero-accent-green">Study Playbook</span> ×{' '}
-              <span className="hero-accent-red">Compiler Arena</span>
+              Build, Inspect, and <span className="hero-accent-green">Compile</span> at{' '}
+              <span className="hero-accent-red">Full Speed</span>
             </h1>
 
             <p className="hero-subtitle" style={{ marginBottom: 18 }}>
-              Master compiler design like a tactical match. Write <strong>MiniC</strong> programs, sprint
-              through all 8 compilation stages in milliseconds, inspect AST &amp; NFA/DFA formations, and
-              run 1/2-pass assemblers &amp; loaders right on the pitch.
+              A browser-native IDE and multi-phase compiler workbench for <strong>MiniC</strong>.
+              Trace every phase from macro preprocessing and DFA scanning to TAC optimization,
+              register allocation, and step-by-step VM execution.
             </p>
 
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -131,57 +130,53 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={() => onLaunchIde('ast', LIVE_SNIPPETS[selectedIdx].exampleId)}
               >
                 <Play size={15} fill="currentColor" />
-                Enter Compiler Pitch
+                Open Workspace
               </button>
               <button className="btn btn-lg" onClick={onOpenSyllabus}>
                 <BookOpen size={15} color="var(--accent-amber)" />
-                Study Playbook &amp; Viva
+                System Architecture
               </button>
             </div>
 
             <div className="quick-steps-strip">
               <span className="quick-step-pill">
-                <strong style={{ color: 'var(--accent-cyan)' }}>1.</strong> Pick or write MiniC
+                <strong style={{ color: 'var(--accent-cyan)' }}>1.</strong> Write MiniC
               </span>
               <ArrowRight size={12} color="var(--text-muted)" />
               <span className="quick-step-pill">
-                <strong style={{ color: 'var(--accent-indigo)' }}>2.</strong> Click Kick Off
+                <strong style={{ color: 'var(--accent-indigo)' }}>2.</strong> Run Pipeline
               </span>
               <ArrowRight size={12} color="var(--text-muted)" />
               <span className="quick-step-pill">
-                <strong style={{ color: 'var(--accent-amber)' }}>3.</strong> Step Stages 1–6
+                <strong style={{ color: 'var(--accent-amber)' }}>3.</strong> Inspect Stages 1–6
               </span>
             </div>
           </div>
 
-          {/* Right: Dual-Sport Tactical Chalkboard & Live Scoreboard */}
+          {/* Right: Sport-Styled Pipeline Telemetry Visualization */}
           <div className="tactical-pitch-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
               <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 11, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
-                Tactical Pitch Telemetry
+                Pipeline Telemetry
               </span>
               <span className={`badge ${liveRun.compiled.success ? 'badge-cyan' : 'badge-indigo'}`}>
-                {liveRun.compiled.success ? 'CLEAN SHEET ✓' : 'FOUL / ERROR ✕'}
+                {liveRun.compiled.success ? 'BUILD PASS ✓' : 'BUILD ERROR ✕'}
               </span>
             </div>
 
             <svg width="100%" height="96" viewBox="0 0 540 96" preserveAspectRatio="xMidYMid meet">
-              {/* Outer Pitch Touchline */}
               <rect x="4" y="6" width="532" height="84" rx="10" fill="none" stroke="rgba(34, 197, 94, 0.28)" strokeWidth="1.4" />
               <line x1="270" y1="6" x2="270" y2="90" stroke="rgba(34, 197, 94, 0.28)" strokeWidth="1.4" strokeDasharray="4 4" />
               <circle cx="270" cy="48" r="24" fill="none" stroke="rgba(34, 197, 94, 0.24)" strokeWidth="1.4" />
 
-              {/* Pass Trajectories */}
               <path d="M 38 68 Q 155 8 268 56" fill="none" stroke="rgba(34, 197, 94, 0.35)" strokeWidth="1.5" strokeDasharray="3 4" />
               <path d="M 500 62 Q 390 6 280 52" fill="none" stroke="rgba(239, 68, 68, 0.36)" strokeWidth="1.5" strokeDasharray="3 4" />
 
-              {/* Study Pass Nodes */}
               <text x="86" y="82" fill="var(--accent-cyan)" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">LEX</text>
               <text x="162" y="82" fill="var(--accent-cyan)" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">PARSE</text>
               <text x="348" y="82" fill="var(--accent-indigo)" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">OPT</text>
               <text x="416" y="82" fill="var(--accent-indigo)" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">CODEGEN</text>
 
-              {/* Left: Football Goal & Animated Ball */}
               <rect x="12" y="28" width="22" height="40" rx="3" fill="none" stroke="var(--accent-cyan)" strokeWidth="2" />
               <line x1="18" y1="28" x2="18" y2="68" stroke="rgba(34,197,94,0.35)" strokeWidth="1" />
               <line x1="24" y1="28" x2="24" y2="68" stroke="rgba(34,197,94,0.35)" strokeWidth="1" />
@@ -190,7 +185,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <polygon points="36,55 40,58 38.5,62.5 33.5,62.5 32,58" fill="#0f172a" />
               </g>
 
-              {/* Center Result Pill */}
               <g transform="translate(270, 48)">
                 <rect
                   x="-64"
@@ -210,11 +204,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   fontWeight="700"
                   fontFamily="JetBrains Mono, monospace"
                 >
-                  {liveRun.compiled.success ? 'GOAL / SIXER ✓' : 'FOUL / OUT ✕'}
+                  {liveRun.compiled.success ? 'EXECUTION OK ✓' : 'DIAGNOSTICS ✕'}
                 </text>
               </g>
 
-              {/* Right: Cricket Stumps, Swinging Bat & Red Seam Ball */}
               <g transform="translate(506, 32)">
                 <line x1="0" y1="4" x2="0" y2="34" stroke="var(--accent-amber)" strokeWidth="2" />
                 <line x1="6" y1="4" x2="6" y2="34" stroke="var(--accent-amber)" strokeWidth="2" />
@@ -236,7 +229,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="hero-metrics" style={{ marginTop: 10 }}>
               <div className="metric-box">
                 <div className="metric-val">{liveRun.totalMs.toFixed(1)}ms</div>
-                <div className="metric-lbl">Strike Rate</div>
+                <div className="metric-lbl">Compile Time</div>
               </div>
               <div className="metric-box red-top">
                 <div className="metric-val">{liveRun.compiled.lexer.tokens.length}</div>
@@ -248,21 +241,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
               <div className="metric-box red-top">
                 <div className="metric-val">8 / 8</div>
-                <div className="metric-lbl">Lineup</div>
+                <div className="metric-lbl">Stages</div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Row 2: Asymmetric Bento Split — Live Pitch Sandbox + Tactical Locker-Room Board */}
+        {/* Row 2: Live Sandbox + Toolchain Navigator */}
         <section className="bento-split">
-          {/* Left: Live Pitch Sandbox */}
+          {/* Left: Live Compiler Sandbox */}
           <div className="live-playground" style={{ display: 'flex', flexDirection: 'column' }}>
             <div className="live-playground-bar">
               <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                 <Flame size={15} color="var(--accent-indigo)" />
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
-                  Live Pitch Sandbox
+                  Live Compiler Sandbox
                 </span>
               </div>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
@@ -341,13 +334,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          {/* Right: Tabbed Tactical Locker-Room Board */}
+          {/* Right: Toolchain Navigator */}
           <div className="tactical-board">
             <div className="live-playground-bar">
               <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                <Trophy size={15} color="var(--accent-amber)" />
+                <Layers size={15} color="var(--accent-cyan)" />
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
-                  Varsity Tactical Board
+                  Toolchain Explorer
                 </span>
               </div>
               <div className="segmented-group" style={{ padding: 2 }}>
@@ -355,20 +348,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   className={`btn btn-sm ${boardTab === 'formation' ? 'btn-primary' : 'btn-ghost'}`}
                   onClick={() => setBoardTab('formation')}
                 >
-                  8-Stage Lineup
+                  8-Stage Pipeline
                 </button>
                 <button
                   className={`btn btn-sm ${boardTab === 'arenas' ? 'btn-primary' : 'btn-ghost'}`}
                   onClick={() => setBoardTab('arenas')}
                 >
-                  Training Grounds (4 Labs)
+                  Toolchain Suites (4)
                 </button>
               </div>
             </div>
 
             {boardTab === 'formation' ? (
               <div className="formation-grid">
-                {STARTING_XI.map((st, idx) => (
+                {PIPELINE_STAGES.map((st, idx) => (
                   <button
                     key={st.num}
                     className="formation-row"
@@ -379,12 +372,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   >
                     <div>
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: idx % 2 === 0 ? 'var(--accent-cyan)' : 'var(--accent-indigo)', fontWeight: 700 }}>
-                        {st.num} • {st.sportRole.toUpperCase()}
+                        {st.num} · {st.role.toUpperCase()}
                       </div>
                       <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
                         {st.name}
                       </div>
-                      <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{st.study}</div>
+                      <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{st.detail}</div>
                     </div>
                     <ArrowRight size={14} color="var(--text-muted)" />
                   </button>
@@ -398,7 +391,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <span className="badge badge-cyan">IDE</span>
                   </div>
                   <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
-                    Compiler Pitch
+                    MiniC Compiler IDE
                   </div>
                   <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                     CodeMirror editor, DFA Lexer, SVG AST, Symbol Table, CFG Optimizer &amp; VM Debugger.
@@ -408,10 +401,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button className="arena-tile" onClick={() => onSwitchMode('automata')}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Workflow size={17} color="var(--accent-indigo)" />
-                    <span className="badge badge-indigo">M2 / Lab M3</span>
+                    <span className="badge badge-indigo">Lexical</span>
                   </div>
                   <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
-                    Automata Drill
+                    Automata Studio
                   </div>
                   <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                     Regex → Thompson ε-NFA → Subset DFA interactive state graphs &amp; live simulation.
@@ -421,10 +414,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button className="arena-tile" onClick={() => onSwitchMode('parsing')}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <GitBranch size={17} color="var(--accent-cyan)" />
-                    <span className="badge badge-cyan">M3 / Lab M5</span>
+                    <span className="badge badge-cyan">Syntax</span>
                   </div>
                   <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
-                    Parsing Tactics
+                    Parser Generator
                   </div>
                   <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                     FIRST/FOLLOW, LL(1) Table, LR(0) Item Sets, SLR(1) Table &amp; Shift-Reduce traces.
@@ -434,7 +427,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button className="arena-tile" onClick={() => onSwitchMode('cousins')}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Binary size={17} color="var(--accent-indigo)" />
-                    <span className="badge badge-indigo">Lab M1 &amp; M2</span>
+                    <span className="badge badge-indigo">Systems</span>
                   </div>
                   <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
                     Assembler &amp; Loaders
@@ -459,41 +452,41 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 color: 'var(--text-secondary)',
               }}
             >
-              <span>All 4 Training Grounds ready for live college demo</span>
+              <span>All compiler tools run 100% client-side in TypeScript</span>
               <button className="btn btn-sm" onClick={onOpenSyllabus}>
-                View CO1–CO5 Matrix
+                View Architecture
               </button>
             </div>
           </div>
         </section>
 
-        {/* Row 3: Clean 4-Card Academic Trophy Strip */}
+        {/* Row 3: Architecture Summary Strip */}
         <section className="trophy-strip">
           <div className="trophy-card">
             <Layers size={18} color="var(--accent-cyan)" style={{ flexShrink: 0 }} />
             <div>
               <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5 }}>
-                THEORY: BTS50114
+                FRONT-END
               </div>
-              <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Modules I–V Fully Integrated</div>
+              <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Preprocessor, Lexer &amp; LL(1) Parser</div>
             </div>
           </div>
           <div className="trophy-card">
             <Binary size={18} color="var(--accent-indigo)" style={{ flexShrink: 0 }} />
             <div>
               <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5 }}>
-                LAB: BTS59118
+                MIDDLE-END
               </div>
-              <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Assembler, Macro, NFA/DFA, Parser</div>
+              <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>SDD Semantics, TAC &amp; CFG Optimizer</div>
             </div>
           </div>
           <div className="trophy-card">
             <ShieldCheck size={18} color="var(--accent-emerald)" style={{ flexShrink: 0 }} />
             <div>
               <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5 }}>
-                12 / 12 TESTS PASSING
+                BACK-END &amp; VM
               </div>
-              <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Verified Compiler &amp; Lab Engines</div>
+              <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Graph RegAlloc, ASM &amp; Call Stack</div>
             </div>
           </div>
           <button
@@ -504,9 +497,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <CheckCircle2 size={18} color="var(--accent-amber)" style={{ flexShrink: 0 }} />
             <div>
               <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5 }}>
-                VIVA PLAYBOOK READY
+                12 / 12 TESTS PASSING
               </div>
-              <div style={{ fontSize: 11, color: 'var(--accent-cyan)' }}>Launch 1-Click Tour →</div>
+              <div style={{ fontSize: 11, color: 'var(--accent-cyan)' }}>Explore Architecture →</div>
             </div>
           </button>
         </section>

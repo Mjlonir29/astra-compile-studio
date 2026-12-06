@@ -16,7 +16,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
   lexer: {
     step: 1,
     title: 'Preprocessor & Lexer',
-    sportTag: 'Scouting',
+    sportTag: 'Scanner',
     summary: 'Expands #define macros, strips comments, and breaks your code into DFA-verified tokens.',
     nextTab: 'ast',
     nextLabel: 'Next: 2. AST',
@@ -24,7 +24,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
   ast: {
     step: 2,
     title: 'Syntax Parser & AST',
-    sportTag: 'Formation',
+    sportTag: 'Syntax',
     summary: 'Checks grammar rules and draws the Abstract Syntax Tree of your program.',
     nextTab: 'symbols',
     nextLabel: 'Next: 3. Symbols',
@@ -32,7 +32,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
   symbols: {
     step: 3,
     title: 'Semantic & Symbol Table',
-    sportTag: 'Referee Check',
+    sportTag: 'Semantics',
     summary: 'Validates variable types & scopes and tracks every symbol in memory.',
     nextTab: 'ir',
     nextLabel: 'Next: 4. IR & CFG',
@@ -40,7 +40,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
   ir: {
     step: 4,
     title: 'IR, CFG & Optimizer',
-    sportTag: 'Tactics Board',
+    sportTag: 'Optimizer',
     summary: 'Generates Three-Address Code, optimizes redundant math, and maps the Control-Flow Graph.',
     nextTab: 'codegen',
     nextLabel: 'Next: 5. Codegen',
@@ -48,7 +48,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
   codegen: {
     step: 5,
     title: 'Register Alloc & Assembly',
-    sportTag: 'Starting Lineup',
+    sportTag: 'Backend',
     summary: 'Assigns CPU registers (R0–R7) via Graph Coloring and emits Target Assembly.',
     nextTab: 'vm',
     nextLabel: 'Next: 6. Debugger',
@@ -56,7 +56,7 @@ const STAGE_META: Record<InspectorTabId, StageMeta> = {
   vm: {
     step: 6,
     title: 'VM Debugger & Call Stack',
-    sportTag: 'Match Replay',
+    sportTag: 'Runtime',
     summary: 'Step forward or backward through execution to watch Activation Records & variables live.',
     nextTab: 'lexer',
     nextLabel: 'Restart: 1. Lexer',

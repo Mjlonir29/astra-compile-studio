@@ -20,7 +20,7 @@ export const VmDebuggerView: React.FC<Props> = ({ vmResult }) => {
   if (!vmResult || vmResult.steps.length === 0) {
     return (
       <div className="card">
-        <div className="card-title">Run-time Environment & Activation Records (Module IV)</div>
+        <div className="card-title">Run-time Environment &amp; Activation Records</div>
         <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>
           Click <strong>Compile & Run</strong> to capture execution steps, Call Stack activation records, and memory snapshots.
         </div>
@@ -35,7 +35,7 @@ export const VmDebuggerView: React.FC<Props> = ({ vmResult }) => {
     <div>
       <div className="card">
         <div className="card-title">
-          <span>Step-by-Step VM Debugger & Activation Records (Module IV)</span>
+          <span>Step-by-Step VM Debugger &amp; Activation Records</span>
           <span className="badge badge-emerald">
             Step {clamped + 1} / {vmResult.steps.length}
           </span>

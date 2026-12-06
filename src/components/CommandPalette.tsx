@@ -49,8 +49,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       { id: 'lab-auto', category: 'Lab', title: 'Automata Lab (Regex → NFA → DFA)', subtitle: 'Thompson construction & simulation', run: () => onSwitchMode('automata') },
       { id: 'lab-parse', category: 'Lab', title: 'Parsing Lab (LL(1) & LR(0)/SLR(1))', subtitle: 'FIRST/FOLLOW & Shift-Reduce', run: () => onSwitchMode('parsing') },
       { id: 'lab-cousins', category: 'Lab', title: 'Assembler, Macro & Loaders Workbench', subtitle: 'MNT/MDT, SYMTAB, ESTAB', run: () => onSwitchMode('cousins') },
-      { id: 'syllabus', category: 'Project', title: 'Open Viva Demo Tour & Syllabus Matrix', subtitle: 'BTS50114 & BTS59118 coverage', run: onOpenSyllabus },
-      { id: 'theme', category: 'Appearance', title: 'Toggle Aurora Dark / Daylight Projector Theme', subtitle: 'Switch color scheme', run: onToggleTheme },
+      { id: 'syllabus', category: 'Docs', title: 'Open System Architecture & Quick Demos', subtitle: 'Interactive pipeline reference', run: onOpenSyllabus },
+      { id: 'theme', category: 'Appearance', title: 'Toggle Dark / Light Theme', subtitle: 'Switch color scheme', run: onToggleTheme },
       ...files.map((f) => ({
         id: `file-${f.id}`,
         category: 'File',
@@ -89,7 +89,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           <Search size={15} color="var(--accent-cyan)" />
           <input
             autoFocus
-            placeholder="Jump to compiler stage, lab, file, or viva demo..."
+            placeholder="Jump to compiler stage, tool, file, or demo..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {

@@ -39,7 +39,7 @@ export const TargetRegAllocView: React.FC<Props> = ({ result }) => {
         {/* Liveness Intervals */}
         <div className="card">
           <div className="card-title">
-            <span>Liveness & Register Allocation (Module V)</span>
+            <span>Liveness &amp; Register Allocation</span>
             <span className="badge badge-cyan">{liveness.length} Vars</span>
           </div>
           <div style={{ maxHeight: 260, overflow: 'auto' }}>
@@ -162,7 +162,7 @@ export const TargetRegAllocView: React.FC<Props> = ({ result }) => {
       {/* Generated Target Assembly */}
       <div className="card">
         <div className="card-title">
-          <span>Target Code Generation (Assembly Output — Module V & Lab M5)</span>
+          <span>Target Code Generation (Assembly Output)</span>
           <span className="badge badge-emerald">{result.codegen.assembly.length} Instructions</span>
         </div>
         <pre className="code-block" style={{ maxHeight: 280 }}>

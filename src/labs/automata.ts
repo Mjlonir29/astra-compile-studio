@@ -382,7 +382,7 @@ export function simulateNfa(nfa: AutomatonGraph, input: string): SimResult {
 }
 
 export const AUTOMATA_PRESETS = [
-  { name: 'Identifier (Lab M3)', regex: '[a-c_][a-c0-2_]*', sample: 'ab_12' },
+  { name: 'Identifier Pattern', regex: '[a-c_][a-c0-2_]*', sample: 'ab_12' },
   { name: 'Unsigned Float / Int', regex: '[0-9]+(\\.[0-9]+)?', sample: '42.5' },
   { name: 'Binary ending in 101', regex: '(0|1)*101', sample: '01101' },
   { name: 'Classic (a|b)*abb', regex: '(a|b)*abb', sample: 'aabbabb' },

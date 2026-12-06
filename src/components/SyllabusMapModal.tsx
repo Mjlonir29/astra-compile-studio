@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, CheckCircle2, GraduationCap, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Cpu, Sparkles, X } from 'lucide-react';
 
 interface Props {
   onClose: () => void;
@@ -12,89 +12,89 @@ interface Props {
 
 const TOUR_ITEMS = [
   {
-    title: '1. Recursion & Call Stack',
+    title: '1. Recursive Call Stack',
     subtitle: 'fibonacci.mc → VM Activation Records',
-    badge: 'Module IV',
+    badge: 'Runtime',
     action: () => ({ mode: 'ide' as const, tab: 'vm', exampleId: 'fibonacci.mc' }),
   },
   {
     title: '2. Loops & Control-Flow Graph',
     subtitle: 'quicksort_arrays.mc → CFG Basic Blocks',
-    badge: 'Module IV',
+    badge: 'CFG',
     action: () => ({ mode: 'ide' as const, tab: 'ir', exampleId: 'quicksort_arrays.mc' }),
   },
   {
     title: '3. Optimizer & Code Folding',
     subtitle: 'optimizer_showcase.mc → Before/After Diff',
-    badge: 'Module IV',
+    badge: 'Optimizer',
     action: () => ({ mode: 'ide' as const, tab: 'ir', exampleId: 'optimizer_showcase.mc' }),
   },
   {
     title: '4. Regex → NFA → DFA',
     subtitle: 'Thompson Construction & Live Simulator',
-    badge: 'Module II',
+    badge: 'Automata',
     action: () => ({ mode: 'automata' as const }),
   },
   {
     title: '5. LL(1) & SLR(1) Parsers',
     subtitle: 'FIRST/FOLLOW, Item Sets & Stack Trace',
-    badge: 'Module III',
+    badge: 'Parsing',
     action: () => ({ mode: 'parsing' as const }),
   },
   {
     title: '6. Macro, Assembler & Loaders',
     subtitle: 'MNT/MDT, SYMTAB, ESTAB & Memory Map',
-    badge: 'Lab M1 & M2',
+    badge: 'Systems',
     action: () => ({ mode: 'cousins' as const }),
   },
 ];
 
 const ITEMS: {
-  course: string;
-  topic: string;
+  layer: string;
+  capability: string;
   where: string;
   action: () => { mode: 'ide' | 'automata' | 'parsing' | 'cousins'; tab?: string };
 }[] = [
   {
-    course: 'BTS50114 M1',
-    topic: 'Phases of Compilation, Analysis-Synthesis Model & Preprocessor',
-    where: 'Animated 8-Stage Pipeline Strip + #define/#ifdef Preprocessor',
+    layer: 'Preprocess & Lexer',
+    capability: 'Macro expansion (#define/#ifdef), comment stripping & DFA token stream',
+    where: 'Preprocessor + DFA Scanner (1. Lexer)',
     action: () => ({ mode: 'ide', tab: 'lexer' }),
   },
   {
-    course: 'BTS50114 M2 & Lab M3/M4',
-    topic: 'Regular Languages, RE → NFA → DFA & Lexical Scanner',
-    where: 'Automata Lab + DFA-Driven Lexer (Comments & Whitespace)',
+    layer: 'Automata Engine',
+    capability: 'Regex to Postfix, Thompson ε-NFA, Subset DFA & string simulation',
+    where: 'Automata Studio (SVG State Graphs)',
     action: () => ({ mode: 'automata' }),
   },
   {
-    course: 'BTS50114 M3 & Lab M5',
-    topic: 'CFGs, FIRST/FOLLOW, LL(1), LR(0)/SLR(1) & AST Generation',
-    where: 'Parsing Lab (LL1 + SLR1) + Interactive SVG AST',
+    layer: 'Syntax & Parsing',
+    capability: 'FIRST/FOLLOW, LL(1) Table, LR(0)/SLR(1) Item Sets & AST visualization',
+    where: 'Parser Generator + Interactive SVG AST',
     action: () => ({ mode: 'parsing' }),
   },
   {
-    course: 'BTS50114 M4 & Lab M1',
-    topic: 'SDD Attribute Flow, Scoped Symbol Table & Activation Records',
-    where: 'Symbol Table CRUD + SDD Log + VM Call Stack Debugger',
+    layer: 'Semantics & Runtime',
+    capability: 'Scoped Symbol Table CRUD, SDD evaluation & Activation Record VM',
+    where: 'Symbol Table (3. Symbols) + Step Debugger (6. Debugger)',
     action: () => ({ mode: 'ide', tab: 'symbols' }),
   },
   {
-    course: 'BTS50114 M4',
-    topic: 'ICG (TAC, Quadruples, Triples), CFG & Code Optimization',
-    where: 'IR & CFG Tab (Constant Folding, Algebraic, DCE, Peephole)',
+    layer: 'IR & Optimization',
+    capability: 'TAC, Quadruples, Triples, Control-Flow Graph & multi-pass optimizer',
+    where: 'IR & CFG Inspector (4. IR & CFG)',
     action: () => ({ mode: 'ide', tab: 'ir' }),
   },
   {
-    course: 'BTS50114 M5 & Lab M5',
-    topic: 'Liveness, Graph-Coloring RegAlloc, Target ASM & Structs',
-    where: 'Codegen Tab + MiniC Struct Data Abstraction',
+    layer: 'Backend Codegen',
+    capability: 'Liveness intervals, Graph-Coloring RegAlloc (R0–R7) & Target ASM',
+    where: 'Codegen Inspector (5. Codegen)',
     action: () => ({ mode: 'ide', tab: 'codegen' }),
   },
   {
-    course: 'BTS59118 Lab M1 & M2',
-    topic: '1/2-Pass Macro, 1/2-Pass Assembler, Abs/Reloc/DLL Loaders',
-    where: 'Assembler & Loaders Workbench (MNT/MDT/ALA, SYMTAB, ESTAB)',
+    layer: 'System Toolchain',
+    capability: '1/2-Pass Macro Processor, 1/2-Pass Assembler & Abs/Reloc/DLL Loaders',
+    where: 'Assembler & Loaders Workbench',
     action: () => ({ mode: 'cousins' }),
   },
 ];
@@ -115,15 +115,15 @@ export const SyllabusMapModal: React.FC<Props> = ({ onClose, onNavigate }) => {
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-              <GraduationCap size={18} color="var(--accent-cyan)" />
-              <span className="badge badge-cyan">B.Tech CSE • Semester V</span>
-              <span className="badge badge-indigo">BTS50114 &amp; BTS59118</span>
+              <Cpu size={16} color="var(--accent-cyan)" />
+              <span className="badge badge-cyan">AstraCompile v1.0</span>
+              <span className="badge badge-indigo">TypeScript Compiler Engine</span>
             </div>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 800, fontStyle: 'italic', textTransform: 'uppercase', letterSpacing: '0.02em', margin: '4px 0 2px' }}>
-              Varsity Study Playbook &amp; Compiler Arena
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 700, letterSpacing: '0.01em', margin: '4px 0 2px' }}>
+              System Architecture &amp; Interactive Guide
             </h2>
             <div style={{ color: 'var(--text-secondary)', fontSize: 12 }}>
-              Brainware University — Interactive Viva Match Drills &amp; Syllabus Coverage Matrix
+              Jump straight to any compiler stage, parser generator, or systems toolchain module.
             </div>
           </div>
           <button className="btn btn-sm" onClick={onClose}>
@@ -131,10 +131,10 @@ export const SyllabusMapModal: React.FC<Props> = ({ onClose, onNavigate }) => {
           </button>
         </div>
 
-        {/* 1-Click Viva Demo Tour */}
+        {/* Interactive Quick Demos */}
         <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 8, letterSpacing: '0.05em' }}>
           <Sparkles size={12} style={{ verticalAlign: -2, marginRight: 5, color: 'var(--accent-amber)' }} />
-          1-CLICK VIVA DEMO TOUR
+          QUICK-LAUNCH DEMOS
         </div>
         <div className="tour-grid">
           {TOUR_ITEMS.map((item) => (
@@ -151,7 +151,7 @@ export const SyllabusMapModal: React.FC<Props> = ({ onClose, onNavigate }) => {
                 <span className="badge badge-indigo">{item.badge}</span>
                 <ArrowUpRight size={13} color="var(--accent-cyan)" />
               </div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 12.5, marginBottom: 2 }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, marginBottom: 2 }}>
                 {item.title}
               </div>
               <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{item.subtitle}</div>
@@ -159,17 +159,17 @@ export const SyllabusMapModal: React.FC<Props> = ({ onClose, onNavigate }) => {
           ))}
         </div>
 
-        {/* Complete Syllabus Matrix */}
+        {/* Toolchain Capabilities Matrix */}
         <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 8, letterSpacing: '0.05em' }}>
-          COMPLETE SYLLABUS MAPPING
+          TOOLCHAIN CAPABILITIES
         </div>
         <div style={{ border: '1px solid var(--border-subtle)', borderRadius: 10, overflow: 'hidden' }}>
           <table className="data-table">
             <thead>
               <tr>
-                <th>Module</th>
-                <th>Syllabus Topic</th>
-                <th>Implementation in Studio</th>
+                <th>Layer</th>
+                <th>Capability</th>
+                <th>Workbench View</th>
                 <th>Go</th>
               </tr>
             </thead>
@@ -177,9 +177,9 @@ export const SyllabusMapModal: React.FC<Props> = ({ onClose, onNavigate }) => {
               {ITEMS.map((item, idx) => (
                 <tr key={idx}>
                   <td>
-                    <span className="badge badge-cyan">{item.course}</span>
+                    <span className="badge badge-cyan">{item.layer}</span>
                   </td>
-                  <td style={{ fontFamily: 'var(--font-sans)', color: 'var(--text-primary)' }}>{item.topic}</td>
+                  <td style={{ fontFamily: 'var(--font-sans)', color: 'var(--text-primary)' }}>{item.capability}</td>
                   <td style={{ fontFamily: 'var(--font-sans)', color: 'var(--text-secondary)' }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                       <CheckCircle2 size={13} color="var(--accent-emerald)" style={{ flexShrink: 0 }} />
