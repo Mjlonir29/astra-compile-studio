@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Binary,
+  BookOpen,
   Cpu,
   GitBranch,
-  GraduationCap,
   Home,
   Moon,
   Play,
@@ -358,7 +358,7 @@ export function App() {
           </button>
 
           <button className="btn" onClick={() => setShowSyllabus(true)}>
-            <GraduationCap size={14} color="var(--accent-cyan)" />
+            <BookOpen size={14} color="var(--accent-cyan)" />
             Architecture
           </button>
 
