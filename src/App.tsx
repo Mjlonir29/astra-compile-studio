@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Binary,
   BookOpen,
-  Cpu,
   GitBranch,
   Home,
   Moon,
@@ -34,7 +33,7 @@ import { ParsingLabView } from './components/labs/ParsingLabView';
 import { SyllabusMapModal } from './components/SyllabusMapModal';
 
 const STORAGE_KEY = 'astra_compile_ide_files_v2';
-const THEME_KEY = 'astra_compile_theme_v1';
+const THEME_KEY = 'astra_compile_theme_v2';
 
 type StudioMode = 'home' | 'ide' | 'automata' | 'parsing' | 'cousins';
 type InspectorTab = 'lexer' | 'ast' | 'symbols' | 'ir' | 'codegen' | 'vm';
@@ -61,7 +60,7 @@ export function App() {
     } catch {
       // ignore
     }
-    return 'aurora';
+    return 'daylight';
   });
 
   const [activeFileId, setActiveFileId] = useState<string>(() => files[0]?.id ?? DEFAULT_EXAMPLES[0].id);
@@ -287,14 +286,14 @@ export function App() {
       <header className="topbar">
         <div className="brand">
           <button className="brand-btn" onClick={() => setMode('home')} title="Go to Project Overview">
-            <div className="brand-logo">
-              <Cpu size={16} strokeWidth={2.3} />
+            <div className="brand-logo" aria-hidden="true">
+              <span>AC</span>
             </div>
             <div className="brand-title">
               <span>AstraCompile</span>
               <span className="brand-badge">
                 <span className="live-dot" />
-                v1.0
+                BTS59118
               </span>
             </div>
           </button>

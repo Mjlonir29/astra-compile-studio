@@ -84,12 +84,12 @@ const darkTheme = EditorView.theme(
 
 const lightTheme = EditorView.theme(
   {
-    '&': { backgroundColor: '#f6faf7', color: '#0b1912', height: '100%' },
-    '.cm-content': { caretColor: '#16a34a', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
-    '.cm-gutters': { backgroundColor: '#edf5ef', color: '#647c6e', borderRight: '1px solid rgba(15, 45, 28, 0.08)' },
-    '.cm-activeLineGutter': { backgroundColor: 'rgba(22, 163, 74, 0.1)', color: '#16a34a' },
-    '.cm-activeLine': { backgroundColor: 'rgba(22, 163, 74, 0.05)' },
-    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(220, 38, 38, 0.16)' },
+    '&': { backgroundColor: '#ffffff', color: '#0d1712', height: '100%' },
+    '.cm-content': { caretColor: '#15803d', padding: '10px 0', fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
+    '.cm-gutters': { backgroundColor: '#fafbf9', color: '#6c7d73', borderRight: '1px solid #d4dcd6' },
+    '.cm-activeLineGutter': { backgroundColor: 'rgba(21, 128, 61, 0.09)', color: '#15803d' },
+    '.cm-activeLine': { backgroundColor: 'rgba(21, 128, 61, 0.04)' },
+    '&.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(220, 38, 38, 0.14)' },
   },
   { dark: false }
 );

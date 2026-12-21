@@ -4,11 +4,8 @@ import {
   Binary,
   BookOpen,
   CheckCircle2,
-  Cpu,
-  Flame,
   GitBranch,
   Layers,
-  Play,
   ShieldCheck,
   TerminalSquare,
   Workflow,
@@ -79,184 +76,226 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   return (
     <div className="landing-page">
       <div className="landing-inner">
-        {/* Live Telemetry Bar */}
-        <div className="scoreboard-strip">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span className="badge badge-indigo" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <span className="live-dot" />
-              ENGINE ONLINE
-            </span>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em' }}>
-              AstraCompile Interactive Compiler &amp; Toolchain
-            </span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-secondary)' }}>
-            <span>
-              Stages <strong style={{ color: 'var(--accent-cyan)' }}>{liveRun.okCount}/7</strong>
-            </span>
-            <span>·</span>
-            <span>
-              Tokens <strong style={{ color: 'var(--text-primary)' }}>{liveRun.compiled.lexer.tokens.length}</strong>
-            </span>
-            <span>·</span>
-            <span>
-              Compile <strong style={{ color: 'var(--accent-amber)' }}>{liveRun.totalMs.toFixed(1)} ms</strong>
-            </span>
-          </div>
-        </div>
-
-        {/* Row 1: Editorial Hero + Live Telemetry Visualization */}
+        {/* Hero Stage — Swiss Architectural Grid × Tactical Sports Edition */}
         <section className="hero-banner">
-          <div>
+          {/* 4 Architectural Corner Registration Crosshairs (+) */}
+          <span className="crosshair ch-tl" aria-hidden="true">+</span>
+          <span className="crosshair ch-tr" aria-hidden="true">+</span>
+          <span className="crosshair ch-bl" aria-hidden="true">+</span>
+          <span className="crosshair ch-br" aria-hidden="true">+</span>
+
+          <div className="hero-left-col">
             <div className="hero-eyebrow">
-              <Cpu size={14} color="var(--accent-cyan)" />
-              MiniC Toolchain · Client-Side TypeScript Engine
+              <span className="live-dot" />
+              BTS59118 LAB BENCH · CLIENT-SIDE MINIC ENGINE
             </div>
 
             <h1 className="hero-title">
-              Build, Inspect, and <span className="hero-accent-green">Compile</span> at{' '}
-              <span className="hero-accent-red">Full Speed</span>
+              Build, parse
+              <br />
+              &amp; optimize at
+              <br />
+              <span className="hero-accent-green">match speed</span>
+              <span className="hero-accent-red">.</span>
             </h1>
 
-            <p className="hero-subtitle" style={{ marginBottom: 18 }}>
-              A browser-native IDE and multi-phase compiler workbench for <strong>MiniC</strong>.
-              Trace every phase from macro preprocessing and DFA scanning to TAC optimization,
-              register allocation, and step-by-step VM execution.
-            </p>
-
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <div className="hero-cta-row">
               <button
-                className="btn btn-primary btn-lg"
+                className="btn-swiss-outline"
                 onClick={() => onLaunchIde('ast', LIVE_SNIPPETS[selectedIdx].exampleId)}
               >
-                <Play size={15} fill="currentColor" />
-                Open Workspace
+                <span>Open Compiler IDE</span>
+                <ArrowRight size={15} />
               </button>
               <button className="btn btn-lg" onClick={onOpenSyllabus}>
-                <BookOpen size={15} color="var(--accent-amber)" />
+                <BookOpen size={14} color="var(--accent-indigo)" />
                 System Architecture
               </button>
             </div>
 
-            <div className="quick-steps-strip">
-              <span className="quick-step-pill">
-                <strong style={{ color: 'var(--accent-cyan)' }}>1.</strong> Write MiniC
+            <p className="hero-subtitle">
+              Trace every phase from <strong>#define</strong> macros and <strong>DFA tokenization</strong> to
+              interactive <strong>AST/CFG graphs</strong>, <strong>R0–R7 register coloring</strong>, and call-stack
+              replay — built in crisp Swiss sports geometry.
+            </p>
+
+            <div className="hero-telemetry-line">
+              <span>
+                STAGES <strong>{liveRun.okCount}/7</strong>
               </span>
-              <ArrowRight size={12} color="var(--text-muted)" />
-              <span className="quick-step-pill">
-                <strong style={{ color: 'var(--accent-indigo)' }}>2.</strong> Run Pipeline
+              <span>/</span>
+              <span>
+                TOKENS <strong>{liveRun.compiled.lexer.tokens.length}</strong>
               </span>
-              <ArrowRight size={12} color="var(--text-muted)" />
-              <span className="quick-step-pill">
-                <strong style={{ color: 'var(--accent-amber)' }}>3.</strong> Inspect Stages 1–6
+              <span>/</span>
+              <span>
+                IR SAVED <strong className="hero-accent-red">-{liveRun.compiled.optimizer.reductionPercent}%</strong>
+              </span>
+              <span>/</span>
+              <span>
+                BUILD <strong>{liveRun.totalMs.toFixed(1)} ms</strong>
               </span>
             </div>
           </div>
 
-          {/* Right: Sport-Styled Pipeline Telemetry Visualization */}
-          <div className="tactical-pitch-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 11, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
-                Pipeline Telemetry
-              </span>
-              <span className={`badge ${liveRun.compiled.success ? 'badge-cyan' : 'badge-indigo'}`}>
-                {liveRun.compiled.success ? 'BUILD PASS ✓' : 'BUILD ERROR ✕'}
-              </span>
-            </div>
+          {/* Right: Bauhaus Tactical Sports Sculpture */}
+          <div className="hero-sculpture-wrap">
+            <svg
+              className="hero-sculpture-svg"
+              viewBox="0 0 480 370"
+              role="img"
+              aria-label="Bauhaus tactical sports pitch and compiler geometry"
+            >
+              <defs>
+                <linearGradient id="turfSquareGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#16a34a" />
+                  <stop offset="55%" stopColor="#15803d" />
+                  <stop offset="100%" stopColor="#0f5132" />
+                </linearGradient>
+                <pattern id="turfStripes" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="24" fill="rgba(255,255,255,0.06)" />
+                </pattern>
+              </defs>
 
-            <svg width="100%" height="96" viewBox="0 0 540 96" preserveAspectRatio="xMidYMid meet">
-              <rect x="4" y="6" width="532" height="84" rx="10" fill="none" stroke="rgba(34, 197, 94, 0.28)" strokeWidth="1.4" />
-              <line x1="270" y1="6" x2="270" y2="90" stroke="rgba(34, 197, 94, 0.28)" strokeWidth="1.4" strokeDasharray="4 4" />
-              <circle cx="270" cy="48" r="24" fill="none" stroke="rgba(34, 197, 94, 0.24)" strokeWidth="1.4" />
-
-              <path d="M 38 68 Q 155 8 268 56" fill="none" stroke="rgba(34, 197, 94, 0.35)" strokeWidth="1.5" strokeDasharray="3 4" />
-              <path d="M 500 62 Q 390 6 280 52" fill="none" stroke="rgba(239, 68, 68, 0.36)" strokeWidth="1.5" strokeDasharray="3 4" />
-
-              <text x="86" y="82" fill="var(--accent-cyan)" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">LEX</text>
-              <text x="162" y="82" fill="var(--accent-cyan)" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">PARSE</text>
-              <text x="348" y="82" fill="var(--accent-indigo)" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">OPT</text>
-              <text x="416" y="82" fill="var(--accent-indigo)" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">CODEGEN</text>
-
-              <rect x="12" y="28" width="22" height="40" rx="3" fill="none" stroke="var(--accent-cyan)" strokeWidth="2" />
-              <line x1="18" y1="28" x2="18" y2="68" stroke="rgba(34,197,94,0.35)" strokeWidth="1" />
-              <line x1="24" y1="28" x2="24" y2="68" stroke="rgba(34,197,94,0.35)" strokeWidth="1" />
-              <g className="football-anim">
-                <circle cx="36" cy="60" r="8.5" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.4" />
-                <polygon points="36,55 40,58 38.5,62.5 33.5,62.5 32,58" fill="#0f172a" />
+              {/* Layer 1: Rotated Crimson Varsity Architectural Block + Dotted Extension Frame */}
+              <g transform="translate(262, 266) rotate(-13)">
+                <rect x="0" y="0" width="114" height="58" fill="#dc2626" />
+                <rect
+                  x="114"
+                  y="0"
+                  width="66"
+                  height="58"
+                  fill="none"
+                  stroke="var(--accent-cyan)"
+                  strokeWidth="1.2"
+                  strokeDasharray="2 3"
+                />
               </g>
 
-              <g transform="translate(270, 48)">
+              {/* Layer 2: Large Stadium Chalk-Stone Center Circle */}
+              <circle cx="272" cy="176" r="118" fill="var(--bg-chalk)" />
+
+              {/* Layer 3: Mint Turf Diagonal Beam */}
+              <g transform="translate(268, 178) rotate(-37)">
+                <rect x="-12" y="-14" width="222" height="28" fill="#bbf7d0" opacity="0.92" />
+              </g>
+
+              {/* Layer 4: Outer Concentric Pitch Ring + Tactical Trajectory Rays */}
+              <circle
+                cx="260"
+                cy="182"
+                r="116"
+                fill="none"
+                stroke="var(--accent-cyan)"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="260"
+                y1="182"
+                x2="328"
+                y2="46"
+                stroke="var(--accent-cyan)"
+                strokeWidth="1.5"
+                strokeDasharray="2 4"
+              />
+              <line
+                x1="260"
+                y1="182"
+                x2="432"
+                y2="78"
+                stroke="var(--accent-cyan)"
+                strokeWidth="1.15"
+              />
+
+              {/* Layer 5: Cropped Square Pitch Telemetry Tile (Front-Left) */}
+              <g transform="translate(76, 162)">
+                <rect width="146" height="160" fill="url(#turfSquareGrad)" />
+                <rect width="146" height="160" fill="url(#turfStripes)" />
+                {/* Pitch markings inside square */}
                 <rect
-                  x="-64"
-                  y="-14"
-                  width="128"
-                  height="28"
-                  rx="14"
-                  fill={liveRun.compiled.success ? 'rgba(34, 197, 94, 0.2)' : 'rgba(239, 68, 68, 0.24)'}
-                  stroke={liveRun.compiled.success ? 'var(--accent-cyan)' : 'var(--accent-indigo)'}
-                  strokeWidth="1.6"
+                  x="10"
+                  y="10"
+                  width="126"
+                  height="140"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.45)"
+                  strokeWidth="1.1"
                 />
+                <line
+                  x1="10"
+                  y1="80"
+                  x2="136"
+                  y2="80"
+                  stroke="rgba(255,255,255,0.45)"
+                  strokeWidth="1.1"
+                  strokeDasharray="3 3"
+                />
+                <circle
+                  cx="73"
+                  cy="80"
+                  r="22"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.45)"
+                  strokeWidth="1.1"
+                />
+                {/* Sports arc & ball */}
+                <path
+                  d="M 24 126 Q 73 34 122 108"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.75)"
+                  strokeWidth="1.4"
+                  strokeDasharray="3 3"
+                />
+                <g className="football-sculpture-anim">
+                  <circle cx="24" cy="126" r="6.5" fill="#ffffff" stroke="#0f1712" strokeWidth="1.2" />
+                  <circle cx="24" cy="126" r="2.2" fill="#dc2626" />
+                </g>
+                {/* Live status micro-stamp */}
+                <rect x="14" y="16" width="84" height="19" fill="#ffffff" />
                 <text
-                  textAnchor="middle"
-                  dy="4"
-                  fill="var(--text-primary)"
-                  fontSize="10.5"
+                  x="20"
+                  y="29"
+                  fill={liveRun.compiled.success ? '#15803d' : '#dc2626'}
+                  fontSize="9.5"
                   fontWeight="700"
                   fontFamily="JetBrains Mono, monospace"
                 >
-                  {liveRun.compiled.success ? 'EXECUTION OK ✓' : 'DIAGNOSTICS ✕'}
+                  {liveRun.compiled.success ? 'PASS · 8/8' : 'CHECK ERR'}
                 </text>
-              </g>
-
-              <g transform="translate(506, 32)">
-                <line x1="0" y1="4" x2="0" y2="34" stroke="var(--accent-amber)" strokeWidth="2" />
-                <line x1="6" y1="4" x2="6" y2="34" stroke="var(--accent-amber)" strokeWidth="2" />
-                <line x1="12" y1="4" x2="12" y2="34" stroke="var(--accent-amber)" strokeWidth="2" />
-                <line x1="-1" y1="4" x2="13" y2="4" stroke="#f8fafc" strokeWidth="1.8" />
-              </g>
-              <g transform="translate(492, 28)">
-                <g className="cricket-bat-anim">
-                  <rect x="-2" y="0" width="4" height="12" rx="1.5" fill="#ef4444" />
-                  <rect x="-4" y="12" width="8" height="24" rx="2.5" fill="#f59e0b" stroke="#78350f" strokeWidth="1" />
-                </g>
-              </g>
-              <g className="cricket-ball-anim">
-                <circle cx="484" cy="58" r="7.5" fill="#dc2626" stroke="#fecaca" strokeWidth="1.2" />
-                <line x1="479" y1="55" x2="489" y2="61" stroke="#fef2f2" strokeWidth="1.2" strokeDasharray="2 1.5" />
+                <text
+                  x="16"
+                  y="142"
+                  fill="rgba(255,255,255,0.9)"
+                  fontSize="9"
+                  fontWeight="600"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {liveRun.vm ? `${liveRun.vm.cycles} VM CYCLES` : 'STATIC CHECK'}
+                </text>
               </g>
             </svg>
 
-            <div className="hero-metrics" style={{ marginTop: 10 }}>
-              <div className="metric-box">
-                <div className="metric-val">{liveRun.totalMs.toFixed(1)}ms</div>
-                <div className="metric-lbl">Compile Time</div>
-              </div>
-              <div className="metric-box red-top">
-                <div className="metric-val">{liveRun.compiled.lexer.tokens.length}</div>
-                <div className="metric-lbl">Tokens</div>
-              </div>
-              <div className="metric-box">
-                <div className="metric-val">-{liveRun.compiled.optimizer.reductionPercent}%</div>
-                <div className="metric-lbl">IR Saved</div>
-              </div>
-              <div className="metric-box red-top">
-                <div className="metric-val">8 / 8</div>
-                <div className="metric-lbl">Stages</div>
-              </div>
-            </div>
+            {/* Offset Floating Bauhaus Tag Pill (clickable into IDE Optimizer) */}
+            <button
+              type="button"
+              className="hero-offset-pill"
+              onClick={() => onLaunchIde('ir', LIVE_SNIPPETS[1].exampleId)}
+              title="Inspect live TAC optimization playbook"
+            >
+              <span className="hero-offset-dot" />
+              Compiling Playbooks
+            </button>
           </div>
         </section>
 
-        {/* Row 2: Live Sandbox + Toolchain Navigator */}
+        {/* Row 2: Clean Architectural Grid — Live Sandbox + Toolchain Explorer */}
         <section className="bento-split">
           {/* Left: Live Compiler Sandbox */}
-          <div className="live-playground" style={{ display: 'flex', flexDirection: 'column' }}>
+          <div className="live-playground">
             <div className="live-playground-bar">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                <Flame size={15} color="var(--accent-indigo)" />
-                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
-                  Live Compiler Sandbox
-                </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span className="swiss-index-tag">01</span>
+                <span className="swiss-bar-title">Live Compiler Sandbox</span>
               </div>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                 {LIVE_SNIPPETS.map((s, idx) => (
@@ -287,28 +326,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 color: 'var(--text-primary)',
                 fontFamily: 'var(--font-mono)',
                 fontSize: 11.5,
-                lineHeight: 1.55,
+                lineHeight: 1.58,
               }}
             />
 
-            <div
-              style={{
-                padding: '10px 14px',
-                borderTop: '1px solid var(--border-subtle)',
-                background: 'var(--bg-elevated)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 8,
-              }}
-            >
+            <div className="live-sandbox-footer">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-secondary)' }}>
                   <span style={{ color: liveRun.compiled.success ? 'var(--accent-cyan)' : 'var(--accent-indigo)', fontWeight: 700 }}>
-                    {liveRun.compiled.success ? '● Compiled OK' : '● Errors Found'}
+                    {liveRun.compiled.success ? '● COMPILED OK' : '● ERRORS FOUND'}
                   </span>
-                  <span>·</span>
+                  <span>/</span>
                   <span>{liveRun.compiled.lexer.tokens.length} tokens</span>
-                  <span>·</span>
+                  <span>/</span>
                   <span>{liveRun.compiled.optimizer.optimizedInstructions.length} TAC (-{liveRun.compiled.optimizer.reductionPercent}%)</span>
                 </div>
                 <button
@@ -334,14 +364,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          {/* Right: Toolchain Navigator */}
+          {/* Right: Toolchain Explorer */}
           <div className="tactical-board">
             <div className="live-playground-bar">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                <Layers size={15} color="var(--accent-cyan)" />
-                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
-                  Toolchain Explorer
-                </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span className="swiss-index-tag red">02</span>
+                <span className="swiss-bar-title">Toolchain Explorer</span>
               </div>
               <div className="segmented-group" style={{ padding: 2 }}>
                 <button
@@ -354,7 +382,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   className={`btn btn-sm ${boardTab === 'arenas' ? 'btn-primary' : 'btn-ghost'}`}
                   onClick={() => setBoardTab('arenas')}
                 >
-                  Toolchain Suites (4)
+                  Lab Suites (4)
                 </button>
               </div>
             </div>
@@ -374,7 +402,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: idx % 2 === 0 ? 'var(--accent-cyan)' : 'var(--accent-indigo)', fontWeight: 700 }}>
                         {st.num} · {st.role.toUpperCase()}
                       </div>
-                      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
+                      <div style={{ fontWeight: 700, fontSize: 13.5, letterSpacing: '-0.01em' }}>
                         {st.name}
                       </div>
                       <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{st.detail}</div>
@@ -387,12 +415,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="arena-list">
                 <button className="arena-tile" onClick={() => onLaunchIde('ast')}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <TerminalSquare size={17} color="var(--accent-cyan)" />
+                    <TerminalSquare size={16} color="var(--accent-cyan)" />
                     <span className="badge badge-cyan">IDE</span>
                   </div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
-                    MiniC Compiler IDE
-                  </div>
+                  <div style={{ fontWeight: 700, fontSize: 14 }}>MiniC Compiler IDE</div>
                   <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                     CodeMirror editor, DFA Lexer, SVG AST, Symbol Table, CFG Optimizer &amp; VM Debugger.
                   </div>
@@ -400,12 +426,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                 <button className="arena-tile" onClick={() => onSwitchMode('automata')}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Workflow size={17} color="var(--accent-indigo)" />
+                    <Workflow size={16} color="var(--accent-indigo)" />
                     <span className="badge badge-indigo">Lexical</span>
                   </div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
-                    Automata Studio
-                  </div>
+                  <div style={{ fontWeight: 700, fontSize: 14 }}>Automata Studio</div>
                   <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                     Regex → Thompson ε-NFA → Subset DFA interactive state graphs &amp; live simulation.
                   </div>
@@ -413,12 +437,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                 <button className="arena-tile" onClick={() => onSwitchMode('parsing')}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <GitBranch size={17} color="var(--accent-cyan)" />
+                    <GitBranch size={16} color="var(--accent-cyan)" />
                     <span className="badge badge-cyan">Syntax</span>
                   </div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
-                    Parser Generator
-                  </div>
+                  <div style={{ fontWeight: 700, fontSize: 14 }}>Parser Generator</div>
                   <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                     FIRST/FOLLOW, LL(1) Table, LR(0) Item Sets, SLR(1) Table &amp; Shift-Reduce traces.
                   </div>
@@ -426,12 +448,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                 <button className="arena-tile" onClick={() => onSwitchMode('cousins')}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Binary size={17} color="var(--accent-indigo)" />
+                    <Binary size={16} color="var(--accent-indigo)" />
                     <span className="badge badge-indigo">Systems</span>
                   </div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
-                    Assembler &amp; Loaders
-                  </div>
+                  <div style={{ fontWeight: 700, fontSize: 14 }}>Assembler &amp; Loaders</div>
                   <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                     1/2-Pass Macro (MNT/MDT/ALA), 1/2-Pass Assembler &amp; Abs/Reloc/DLL Loaders.
                   </div>
@@ -439,20 +459,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
             )}
 
-            <div
-              style={{
-                marginTop: 'auto',
-                padding: '10px 14px',
-                borderTop: '1px solid var(--border-subtle)',
-                background: 'var(--bg-elevated)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                fontSize: 11.5,
-                color: 'var(--text-secondary)',
-              }}
-            >
-              <span>All compiler tools run 100% client-side in TypeScript</span>
+            <div className="live-sandbox-footer" style={{ marginTop: 'auto', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+                BTS59118 Compiler Design Lab · 100% Client-Side TypeScript
+              </span>
               <button className="btn btn-sm" onClick={onOpenSyllabus}>
                 View Architecture
               </button>
@@ -460,46 +470,38 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </section>
 
-        {/* Row 3: Architecture Summary Strip */}
+        {/* Row 3: Architectural Phase Summary Strip */}
         <section className="trophy-strip">
           <div className="trophy-card">
-            <Layers size={18} color="var(--accent-cyan)" style={{ flexShrink: 0 }} />
+            <Layers size={17} color="var(--accent-cyan)" style={{ flexShrink: 0 }} />
             <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5 }}>
-                FRONT-END
-              </div>
+              <div className="trophy-head">FRONT-END</div>
               <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Preprocessor, Lexer &amp; LL(1) Parser</div>
             </div>
           </div>
-          <div className="trophy-card">
-            <Binary size={18} color="var(--accent-indigo)" style={{ flexShrink: 0 }} />
+          <div className="trophy-card red">
+            <Binary size={17} color="var(--accent-indigo)" style={{ flexShrink: 0 }} />
             <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5 }}>
-                MIDDLE-END
-              </div>
+              <div className="trophy-head">MIDDLE-END</div>
               <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>SDD Semantics, TAC &amp; CFG Optimizer</div>
             </div>
           </div>
           <div className="trophy-card">
-            <ShieldCheck size={18} color="var(--accent-emerald)" style={{ flexShrink: 0 }} />
+            <ShieldCheck size={17} color="var(--accent-emerald)" style={{ flexShrink: 0 }} />
             <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5 }}>
-                BACK-END &amp; VM
-              </div>
+              <div className="trophy-head">BACK-END &amp; VM</div>
               <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Graph RegAlloc, ASM &amp; Call Stack</div>
             </div>
           </div>
           <button
-            className="trophy-card"
+            className="trophy-card red"
             onClick={onOpenSyllabus}
             style={{ cursor: 'pointer', textAlign: 'left', color: 'inherit' }}
           >
-            <CheckCircle2 size={18} color="var(--accent-amber)" style={{ flexShrink: 0 }} />
+            <CheckCircle2 size={17} color="var(--accent-indigo)" style={{ flexShrink: 0 }} />
             <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5 }}>
-                12 / 12 TESTS PASSING
-              </div>
-              <div style={{ fontSize: 11, color: 'var(--accent-cyan)' }}>Explore Architecture →</div>
+              <div className="trophy-head">12 / 12 TESTS PASSING</div>
+              <div style={{ fontSize: 11, color: 'var(--accent-cyan)', fontWeight: 600 }}>Explore Architecture →</div>
             </div>
           </button>
         </section>
